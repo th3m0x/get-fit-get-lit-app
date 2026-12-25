@@ -1093,7 +1093,7 @@ const pd=draw;draw=function(){pd();addSound()};addSound();session()})();
 // --- options menu ---
 const place=$$('place'),menu=el('div',{id:'menu',hidden:true}),mb=el('button',{id:'menubtn'},'☰ Options');
 place.after(mb,menu);
-menu.append($$('calnote'),$$('opts'),$$('codes'),el('p',{id:'recnote'},'Recce: a practice run with no timers, to find each machine and set it up.'));
+menu.append($$('calnote'),$$('opts'),$$('codes'),el('p',{id:'recnote'},'Recce: a practice run with no timers, to find each machine and set it up.'),el('p',{id:'privnote'},'Privacy: your weights, sets and progress are saved only on this phone. There is no account and no tracking, and nothing you log is sent anywhere. The app is hosted on GitHub Pages, which may log visits like any website. Deleting the app or clearing this site\u2019s data erases everything.'));
 mb.onclick=()=>{menu.hidden=!menu.hidden;mb.textContent=menu.hidden?'☰ Options':'✕ Close options';mb.classList.toggle('on',!menu.hidden)};
 // --- timers remember their full length so they can count up ---
 const LEN={rest:90,work:60,'get ready':5,'warm-up':300};
@@ -1189,6 +1189,7 @@ footer .row>button{font-size:10px;min-height:38px;padding:6px 4px}
 #menubtn{width:100%;margin:2px 0 6px}
 #menu{border:2px dashed #7b3fb5;border-radius:4px;padding:2px 8px 8px;margin:0 0 8px}
 #recnote{font-size:9px;line-height:1.7;color:#9fe8e0;margin:4px 0 0;text-align:center}
+#privnote{font-size:8px;line-height:1.7;color:#c9a8f0;margin:8px 0 0;text-align:center}
 .prog{font-size:10px;color:#9fe8e0;text-align:center;margin:8px 0 4px}
 footer .tri{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:6px;max-width:560px;margin:0 auto}
 .slot{border:2px solid #7b3fb5;border-radius:4px;text-align:center;padding:4px 2px 2px;min-width:0;overflow:hidden}
