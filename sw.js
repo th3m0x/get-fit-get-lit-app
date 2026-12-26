@@ -1,13 +1,12 @@
 // Get Fit Get Lit offline helper. Bump CACHE when the app changes.
-const CACHE = 'getfitgetlit-v3';
-// Every exercise animation (night _anim and day _animd), about 500 KB in all, so a new install works fully offline.
-// Add the key here when a new animation is added to img/.
-const ANIMS = ['bicep','bridge','bug','cable','calf','chest','curl','dpress','ext','face','floor','fly','foot','goblet',
-  'irow','kick','lat','legpress','out','plank','pull','push','raise','rdl','rfly','rrow','side','single','split',
-  'spress','strap','thrust'].flatMap(k => ['img/' + k + '_anim.gif', 'img/' + k + '_animd.gif']);
+const CACHE = 'getfitgetlit-v8';
+// Exercise animations, redrawn in Aseprite: one sheet per move and body. List each new sheet here.
+const ANIMS = ['bicep', 'bridge', 'bug', 'cable', 'calf', 'cbird', 'cbridge', 'ccalf', 'ccgpush', 'cclimb', 'cdip', 'cflow', 'chest', 'chinge', 'clunge', 'cpike', 'cplank', 'cpush', 'cside', 'csldl', 'csquat', 'cswim', 'curl', 'cwalk', 'cwallsit', 'cwpull', 'cyraise', 'dpress', 'drow', 'ext', 'face', 'floor', 'fly', 'foot', 'goblet', 'irow', 'kick', 'lat', 'legpress', 'out', 'plank', 'pull', 'push', 'raise', 'rdl', 'rfly', 'rrow', 'side', 'single', 'split', 'spress', 'strap', 'thrust']
+  .flatMap(k => ['img/' + k + '_m_sheet.png', 'img/' + k + '_f_sheet.png']).concat('img/sprites.json');
 const SHELL = ['./','./index.html','./manifest.json','./retro.woff2','img/icon.png','img/icon-192.png','img/icon-512.png','img/icon-maskable-192.png','img/icon-maskable-512.png', ...ANIMS];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's own HTTP cache, so a new version never saves an older copy of a file
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()

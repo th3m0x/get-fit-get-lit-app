@@ -297,16 +297,109 @@ function win(){const w=document.createElement('div');w.id='win';w.setAttribute('
 function decorate(){const cards=[...document.querySelectorAll('.card')];
  cards.forEach(c=>{const h=c.querySelector('.head');h.append(icon(h.querySelector('small').textContent.split(' · ')[0]))});
  const k=s.w+s.p,all=cards.length&&cards.every(c=>c.classList.contains('done'));
- cards.forEach((c,n)=>{const b=c.querySelector('.body'),key=D.W[s.w][s.p][n];if(b&&D.P[key]&&(b.querySelector('.pics+figcaption')?.remove(),b.querySelector('.pics')?.remove(),true))b.prepend(s.p==2&&SKETCH.D[key]?skBox(key):el('img',{src:'img/'+key+(DAY?'_animd.gif':'_anim.gif'),alt:'Pixel animation: '+D.P[key].n,style:'width:100%;aspect-ratio:4/3;object-fit:contain;display:block;margin-bottom:8px;image-rendering:pixelated;border:2px solid #ff4fa3;box-sizing:border-box'}))});
+ cards.forEach((c,n)=>{const b=c.querySelector('.body'),key=D.W[s.w][s.p][n];if(b&&D.P[key]&&(b.querySelector('.pics+figcaption')?.remove(),b.querySelector('.pics')?.remove(),true))b.prepend(s.p==2&&SKETCH.D[key]&&!SPRITE.has(key)?skBox(key):Object.assign(SPRITE.el(key,'Pixel animation: '+D.P[key].n),{style:'width:100%;aspect-ratio:4/3;object-fit:contain;display:block;margin-bottom:8px;image-rendering:pixelated;border:2px solid #ff4fa3;box-sizing:border-box'}))});
  cards.forEach(fitAnim);
  if(s.open<0)window._lo=-1;else if(s.open!==window._lo){window._lo=s.open;const oc=cards[s.open];if(oc)requestAnimationFrame(()=>oc.scrollIntoView({block:'start'}))}
  if(all&&s.won!=k){s.won=k;save();win()}else if(!all&&s.won==k){s.won=null;save()}}
 // keep the whole open card (animation, steps, buttons) inside the visible screen, above the fixed footer
-function fitAnim(c){const img=c.querySelector('img[src*="_anim"],svg.sk'),f=document.querySelector('footer');if(!img||!f)return;
+function fitAnim(c){const img=c.querySelector('canvas.anim,svg.sk'),f=document.querySelector('footer');if(!img||!f)return;
  img.style.objectFit='contain';img.style.background=img.tagName=='svg'?'#f3f1ea':'#1a0b3a';
  const run=()=>{img.style.maxHeight='none';const rest=c.offsetHeight-img.getBoundingClientRect().height;img.style.maxHeight=Math.max(90,innerHeight-f.offsetHeight-rest-24)+'px'};
  run();img.onload=run;if(!window._fitOn){window._fitOn=1;addEventListener('resize',()=>document.querySelectorAll('.card').forEach(fitAnim))}}
 const DAY=new Date().getHours()>=6&&new Date().getHours()<18; // OutRun palettes: arcade colours by day, neon at night
+// --- the player's character: colours chosen in the creator, kept on the phone ---
+const CHAR=(()=>{
+ const R=s=>s.split(' ');
+ // o: the original slot whose hand-made day and night ramps this choice reuses; r: a day ramp (night is graded from it)
+ const COLS=[{n:'Sky',o:'tank'},{n:'Charcoal',o:'shorts'},{n:'White',o:'shoes'},{n:'Red',r:R('#5a0f1a #a82430 #e0402f #ff7a4a #ffa878')},
+  {n:'Hot pink',r:R('#5a0f3a #b0286e #ff4fa3 #ff9acb #ffd6ea')},{n:'Teal',r:R('#0b3a4a #14868c #27d0c6 #8ff0e6 #d8fff8')},
+  {n:'Sunshine',r:R('#5a3a08 #c08a10 #ffd23a #ffe98a #fff8d0')},{n:'Lime',r:R('#1f4a0a #4a9a18 #8fe03a #c8f78a #f0ffd8')},
+  {n:'Purple',r:R('#2a0f5a #5a2aa8 #9a5ae8 #c8a0ff #eedcff')},{n:'Orange',r:R('#5a2408 #b8540f #ff8a1f #ffb46a #ffdcb0')},
+  {n:'Black',r:R('#0a0a12 #1e1e2c #34344a #565670 #8a8aa8')}];
+ const OPT={
+  skin:[{n:'Fair',r:R('#5e2a22 #b86a54 #e8a888 #f8cdb0 #fff0e0')},{n:'Light',o:'skin'},{n:'Tan',r:R('#4a2414 #8a4a28 #c07a44 #dca064 #f0c48c')},
+   {n:'Brown',r:R('#3a1a10 #6e3a22 #9a5a34 #bc7c4c #d8a070')},{n:'Deep',r:R('#24100a #4a2416 #6e3a22 #8e5634 #b07850')},{n:'Darkest',r:R('#180a06 #341a10 #4e2818 #6a3c26 #8a5a40')}],
+  hair:[{n:'Black',s:'#241818',r:R('#120c0c #2a1a1a #4a2c28 #6a4034 #8a5444'),dot:'#5a3a30',brow:'#241410'},{n:'Brown',o:'stub'},
+   {n:'Blond',s:'#d8b060',r:R('#7a5a28 #a07a3a #c89a50 #dcb468 #ecca84'),dot:'#b08a4a',brow:'#a8741f'},
+   {n:'Ginger',s:'#c0602a',r:R('#5a200e #8a3a18 #b85a26 #d47a38 #e89a50'),dot:'#a04a20',brow:'#8a3a18'},
+   {n:'Grey',s:'#9a9aa6',r:R('#3a3a40 #5a5a64 #7a7a86 #9a9aa6 #babac4'),dot:'#7a7a80',brow:'#5a5a64'}],
+  eye:[{n:'Dark',o:'eye'},{n:'Blue',c:'#58b0ff'},{n:'Green',c:'#4ad07a'},{n:'Brown',c:'#8a5a32'},{n:'Hazel',c:'#b09040'},{n:'Grey',c:'#a8b0c0'}],
+  tank:COLS,shorts:COLS,shoes:COLS,body:[{n:'Man',v:'m'},{n:'Woman',v:'f'}]};
+ const D={skin:1,hair:1,eye:0,tank:0,shorts:1,shoes:2,body:0,stubble:true,tattoo:true,tag:''},K='char';
+ let st=Object.assign({},D);try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+ // night = the same colour under neon light: shadows sink into purple, highlights pick up pink
+ const NT=['#14082a','#3a1a6a','#8a3a9a','#d07ac0','#ffe0f0'],NW=[.7,.5,.32,.22,.15];
+ const mix=(a,b,w)=>{const p=parseInt(a.slice(1),16),q=parseInt(b.slice(1),16),f=(s)=>Math.round(((p>>s)&255)*(1-w)+((q>>s)&255)*w);return'#'+((1<<24)|(f(16)<<16)|(f(8)<<8)|f(0)).toString(16).slice(1)};
+ const grade=(c,t)=>mix(c,NT[t],NW[t]);
+ const ramp=(o,B,night)=>o.o?B[o.o].slice():night?o.r.map(grade):o.r.slice();
+ function palette(mode,base){const B=base[mode],night=mode=='night',P=JSON.parse(JSON.stringify(B));
+  ['skin','tank','shorts','shoes'].forEach(k=>P[k]=ramp(OPT[k][st[k]]||OPT[k][D[k]],B,night));
+  const h=OPT.hair[st.hair]||OPT.hair[0];P.stub=ramp(h,B,night);if(!h.o){P.dot=night?grade(h.dot,1):h.dot;P.brow=night?grade(h.brow,1):h.brow}
+  const e=OPT.eye[st.eye]||OPT.eye[0];if(!e.o)P.eye=night?grade(e.c,3):e.c;
+  return P}
+ const swatch=(k,o,base)=>o.s?o.s:k=='eye'?(o.o?base.day.eye:o.c):(o.o?base.day[o.o]:o.r)[2];
+ return{OPT,D,get:()=>st,set(p){Object.assign(st,p);save()},reset(){Object.assign(st,D,{tag:st.tag,body:st.body});save()},
+  fresh:()=>localStorage.getItem(K)==null,save,palette,swatch,body:()=>(OPT.body[st.body]||OPT.body[0]).v,sig:()=>[st.skin,st.hair,st.eye,st.tank,st.shorts,st.shoes,st.body].join()};
+})();
+// --- live pixel sprites: each exercise is one sheet of colour-slot codes, coloured here from CHAR ---
+const SPRITE=(()=>{
+ let meta=null,ready=null;const sheets={},cache={};
+ const load=()=>ready||(ready=fetch('img/sprites.json').then(r=>r.json()).then(m=>(meta=m)));
+ const rgba=c=>{const n=parseInt(c.slice(1),16);return((255<<24)|((n&255)<<16)|(n&0xff00)|(n>>16))>>>0}; // little-endian pixel
+ function sheet(key){return sheets[key]||(sheets[key]=new Promise((ok,no)=>{const im=new Image();
+  im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
+   const d=x.getImageData(0,0,c.width,c.height).data,o=new Uint8Array(c.width*c.height);for(let i=0;i<o.length;i++)o[i]=Math.round(d[i*4]/meta.step);
+   ok({a:meta.anims[key],codes:o,noTat:null})};im.onerror=no;im.src='img/'+key+'_sheet.png'}))}
+ // tattoo off: the arm outline stays skin ink, the rest of the tattoo becomes plain mid skin
+ function untat(sh){const{a,codes}=sh,o=codes.slice(),T=1+meta.ramps.indexOf('tattoo')*5,BG=1+meta.ramps.length*5+meta.single.length,px=a.w*a.h;
+  const bg=(i,x,y)=>x<0||y<0||x>=a.w||y>=a.h||codes[i]>=BG;
+  for(let i=0;i<codes.length;i++){const c=codes[i];if(c<T||c>=T+5)continue;const f=i%px,x=f%a.w,y=(f/a.w)|0;
+   o[i]=c==T&&(bg(i-1,x-1,y)||bg(i+1,x+1,y)||bg(i-a.w,x,y-1)||bg(i+a.w,x,y+1))?1:3}
+  return o}
+ function lut(mode){const P=CHAR.palette(mode,meta.base),L=new Uint32Array(256);let c=1;
+  meta.ramps.forEach(s=>P[s].forEach(v=>L[c++]=rgba(v)));meta.single.forEach(s=>L[c++]=rgba(P[s]));meta.bg.forEach(s=>L[c++]=rgba(P.bg[s]));L[0]=rgba(P.bg.top);return L}
+ function frames(key,sh,mode){const sig=CHAR.sig(),k=key+mode,hit=cache[k];if(hit&&hit.sig==sig)return hit.fs;
+  const L=lut(mode),a=sh.a,codes=CHAR.get().tattoo?sh.codes:(sh.noTat||(sh.noTat=untat(sh))),px=a.w*a.h,fs=[];
+  for(let f=0;f<a.n;f++){const im=new ImageData(a.w,a.h),u=new Uint32Array(im.data.buffer);for(let i=0;i<px;i++)u[i]=L[codes[f*px+i]];fs.push(im)}
+  cache[k]={sig,fs};return fs}
+ // no animation for this exercise yet: a still title card in the same frame
+ function soon(c){const x=c.getContext('2d'),B=meta.base[c.dataset.mode||(DAY?'day':'night')].bg;x.fillStyle=B.top;x.fillRect(0,0,128,96);x.fillStyle=B.floor;x.fillRect(0,78,128,18);x.fillStyle=B.line;x.fillRect(0,78,128,1);
+  x.fillStyle=B.line;x.font='8px Retro,monospace';x.textAlign='center';x.fillText('ANIMATION',64,38);x.fillText('COMING SOON',64,52)}
+ // a canvas that plays the exercise and stops by itself once it leaves the page; data-mode="day|night" pins the palette
+ function el(key,label){const c=document.createElement('canvas');c.className='anim';c.width=128;c.height=96;c.setAttribute('role','img');c.setAttribute('aria-label',label);
+  let rk=key;load().then(()=>{const b=key+'_'+CHAR.body();if(meta.anims[b])rk=b;if(!meta.anims[rk]){soon(c);throw 0}return sheet(rk)}).then(sh=>{c.width=sh.a.w;c.height=sh.a.h;const x=c.getContext('2d');let i=0;
+   const tick=()=>{if(i&&!c.isConnected)return;const fs=frames(rk,sh,c.dataset.mode||(DAY?'day':'night')),n=i%sh.a.n;x.putImageData(fs[n],0,0);i++;c._t=setTimeout(tick,sh.a.dur[n])};
+   c._redraw=()=>{clearTimeout(c._t);i=Math.max(0,i-1);tick()};tick()}).catch(()=>{});
+  return c}
+ const has=k=>!meta||!!(meta.anims[k+'_m']||meta.anims[k]); // before the list loads, expect a sprite (every workout move has one)
+ return{el,load,has,meta:()=>meta}
+})();
+// --- PLAYER 1: the character creator ---
+function creator(first){
+ if(document.getElementById('p1'))return;
+ SPRITE.load().then(()=>{
+  const st=CHAR.get(),base=SPRITE.meta().base,moves=[...new Set(Object.keys(SPRITE.meta().anims).map(k=>k.replace(/_[mf]$/,'')))].filter(k=>D.P[k]);if(!moves.length)moves.push('bicep');let mv=0,mode=DAY?'day':'night';
+  const w=el('div',{id:'p1',role:'dialog'}),stage=el('div',{className:'p1stage'}),ctl=el('div',{className:'p1box'});
+  const prev=()=>{const c=SPRITE.el(moves[mv],'Your character doing '+D.P[moves[mv]].n);c.dataset.mode=mode;c.onclick=()=>{mv=(mv+1)%moves.length;stage.replaceChildren(prev())};return c};
+  const redraw=()=>{const c=stage.querySelector('canvas');if(c&&c._redraw)c._redraw();paint()};
+  const row=(label,k)=>{const r=el('div',{className:'p1row'},el('span',{className:'p1l'},label));
+   CHAR.OPT[k].forEach((o,i)=>r.append(el('button',{className:'sw'+(st[k]==i?' on':''),title:o.n,ariaLabel:label+': '+o.n,style:'background:'+CHAR.swatch(k,o,base),onclick:()=>{CHAR.set({[k]:i});redraw()}})));return r};
+  const bodyRow=()=>el('div',{className:'row'},...CHAR.OPT.body.map((o,i)=>el('button',{className:st.body==i?'on':'',ariaPressed:String(st.body==i),onclick:()=>{CHAR.set({body:i});stage.replaceChildren(prev());paint()}},o.n)));
+  const tag=el('input',{id:'p1tag',value:st.tag||'',maxLength:3,placeholder:'AAA',autocomplete:'off',autocapitalize:'characters',ariaLabel:'Your initials, 3 letters',
+   oninput:()=>{tag.value=tag.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,3);CHAR.set({tag:tag.value})}});
+  function paint(){ctl.replaceChildren(
+   bodyRow(),row('SKIN','skin'),row('HAIR','hair'),row('EYES','eye'),row('TOP','tank'),row('SHORTS','shorts'),row('SHOES','shoes'),
+   el('div',{className:'row'},el('button',{onclick:()=>{const O=CHAR.OPT,p=k=>Math.floor(Math.random()*O[k].length);CHAR.set({skin:p('skin'),hair:p('hair'),eye:p('eye'),tank:p('tank'),shorts:p('shorts'),shoes:p('shoes')});redraw()}},'🎲 Random'),
+    el('button',{onclick:()=>{CHAR.reset();redraw()}},'↺ Original')))}
+  const sky=el('button',{onclick:()=>{mode=mode=='day'?'night':'day';sky.textContent=mode=='day'?'☀ Day':'☾ Night';const c=stage.querySelector('canvas');c.dataset.mode=mode;if(c._redraw)c._redraw()}},mode=='day'?'☀ Day':'☾ Night');
+  stage.append(prev());paint();
+  w.append(el('h2',{},'PLAYER 1'),el('p',{className:'p1sub'},first?'Make your character. You can change it any time in Options.':'Tap the picture to see another move.'),
+   stage,el('div',{className:'row p1box'},sky),el('label',{className:'p1box p1name'},'YOUR INITIALS',tag),ctl,
+   el('button',{id:'p1done',onclick:()=>{CHAR.save();w.remove();draw()}},first?'START ▶':'✓ Done'));
+  document.body.append(w);
+ });
+}
 const plain=draw;draw=function(){plain();decorate()};decorate();
 document.addEventListener('click',e=>{if(e.target.closest('.set'))tune([988,1319],.08)},true);
 </script>
@@ -928,8 +1021,6 @@ function sync(){
 }
 function history(k){return live().filter(e=>e.k==k&&e.d!=(s.sessDate||'')).slice(-3).reverse()}
 const hit=(r,t)=>r&&r.length>=s.sets&&r.every(v=>v!=null&&v>=t);
-function earned(k){const h=live().filter(e=>e.k==k&&e.d!=(s.sessDate||''));const last=h[h.length-1];const t=top(k);
- return last&&t&&hit(last.reps,t)&&(!last.side||hit(last.repsR,t))?last:null}
 function nextInfo(){const log=live();if(!log.length)return null;const last=log.reduce((a,b)=>b.d>=a.d?b:a);
  return{last,next:'ABCD'['ABCD'.indexOf(last.w)+1&3]}}
 const amt=(kg,u)=>kg?kg+' '+(u||''):'';
@@ -949,11 +1040,12 @@ function enhance(){
  [...document.querySelectorAll('#tabs button')].forEach((b,i)=>b.classList.toggle('next',!!ni&&'ABCD'[i]==ni.next));
  if(s.open<0||!cards[s.open])return;
  const i=s.open,k=keys[i],x=D.P[k],id=s.w+s.p+i,b=cards[i].querySelector('.body');if(!b)return;
- const tgt=REPS[k]||'',sw=SIDE[k],unit=secs(k)?'seconds':'reps';
- const goal=el('div',{className:'goal'},'🎯 '+(x.goal?x.goal:sw?s.sets+' sets of '+tgt+(secs(k)?'':' reps')+' on each '+sw+'.':s.sets+' sets of '+tgt+(secs(k)?'':' reps')+each(k)+'.'));
+ const sw=SIDE[k],WORK=60;
+ // timed sets, not reps: every set is the 60-second work timer, then the 90-second rest
+ const goal=el('div',{className:'goal'},'🎯 '+(x.goal?x.goal:sw?s.sets+' sets of '+WORK+' seconds on each '+sw+'.':s.sets+' sets of '+WORK+' seconds'+each(k)+'.'));
  if(sw)goal.append(el('br'),'That is '+s.sets+' left sets and '+s.sets+' right sets. Do your left sets first, then your right. Rest after every set.');
  if(k=='bug'||x.alt)goal.append(el('br'),'1 set = both sides, swapping as you go.');
- if(!x.goal)goal.append(el('br'),'Stop with about 2 '+unit+' left in the tank.');
+ if(!x.goal)goal.append(el('br'),'Pick a weight you can keep moving for the full '+WORK+' seconds.');
  // the dotted target box was removed on request (he uses the timers, not reps)
  const sbox=b.querySelector('.sidebox');
  if(sbox){const LR=['Left','Right'],kk=[k,k+'~R'];
@@ -974,9 +1066,6 @@ function enhance(){
  const hist=el('div',{className:'hist'},el('b',{},'Last times'),el('br'),...(h.length?h.flatMap(e=>[nice(e.d)+' · '+line(e),el('br')]):['Nothing logged yet.']));
  const nb=[...b.children].find(n=>n.textContent=='Next exercise →');
  nb?nb.before(hist):b.append(hist);
- const ev=null;
- if(ev){const side=sw?' on both sides':'';const msg=x.opt?(ev.kg?'You hit '+top(k)+' on every set'+side+' last time. Try the next weight up from your kit: 2, 4 or 8 kg.':'You hit '+top(k)+' on every set'+side+' last time. Try the harder version, or hold a light weight.'):x.w=='kg'?'You hit '+top(k)+' on every set'+side+' last time. Add a little weight today, about 1 to 2.5 kg.':x.w?'You hit '+top(k)+' on every set'+side+' last time. Try the next spring up, or add a slower 3-second return.':secs(k)?'You held the full time on every set'+side+'. Add 5 to 10 seconds today.':'You hit '+top(k)+' on every set'+side+' last time. Add 2 reps or try the harder version today.';
-  hist.before(el('p',{className:'nudge'},'⬆ '+msg))}
 }
 const prev=draw;draw=function(){prev();enhance()};
 // ready check (switched off)
@@ -1093,7 +1182,7 @@ const pd=draw;draw=function(){pd();addSound()};addSound();session()})();
 // --- options menu ---
 const place=$$('place'),menu=el('div',{id:'menu',hidden:true}),mb=el('button',{id:'menubtn'},'☰ Options');
 place.after(mb,menu);
-menu.append($$('calnote'),$$('opts'),$$('codes'),el('p',{id:'recnote'},'Recce: a practice run with no timers, to find each machine and set it up.'),el('p',{id:'privnote'},'Privacy: your weights, sets and progress are saved only on this phone. There is no account and no tracking, and nothing you log is sent anywhere. The app is hosted on GitHub Pages, which may log visits like any website. Deleting the app or clearing this site\u2019s data erases everything.'));
+menu.append(el('div',{className:'row'},el('button',{id:'p1btn',onclick:()=>creator()},'🎮 Your character')),$$('calnote'),$$('opts'),$$('codes'),el('p',{id:'recnote'},'Recce: a practice run with no timers, to find each machine and set it up.'),el('p',{id:'privnote'},'Privacy: your weights, sets and progress are saved only on this phone. There is no account and no tracking, and nothing you log is sent anywhere. The app is hosted on GitHub Pages, which may log visits like any website. Deleting the app or clearing this site\u2019s data erases everything.'));
 mb.onclick=()=>{menu.hidden=!menu.hidden;mb.textContent=menu.hidden?'☰ Options':'✕ Close options';mb.classList.toggle('on',!menu.hidden)};
 // --- timers remember their full length so they can count up ---
 const LEN={rest:90,work:60,'get ready':5,'warm-up':300};
@@ -1189,6 +1278,19 @@ footer .row>button{font-size:10px;min-height:38px;padding:6px 4px}
 #menubtn{width:100%;margin:2px 0 6px}
 #menu{border:2px dashed #7b3fb5;border-radius:4px;padding:2px 8px 8px;margin:0 0 8px}
 #recnote{font-size:9px;line-height:1.7;color:#9fe8e0;margin:4px 0 0;text-align:center}
+#p1{position:fixed;inset:0;z-index:12;background:#140a2ef7;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px calc(24px + env(safe-area-inset-bottom));text-align:center}
+#p1 h2{font-size:16px;color:#ffe66d;text-shadow:3px 3px 0 #ff2e93;margin:4px 0}
+#p1 .p1sub{font-size:10px;line-height:1.7;color:#9fe8e0;margin:0;max-width:440px}
+.p1stage{width:100%;max-width:320px;flex:none}
+.p1stage canvas{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;image-rendering:pixelated;border:2px solid #ff4fa3;box-sizing:border-box;background:#1a0b3a;cursor:pointer}
+.p1box{width:100%;max-width:440px;margin-left:auto;margin-right:auto}
+.p1row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.p1l{flex:0 0 100%;text-align:left;font-size:10px;color:#ff7ac0;letter-spacing:1px}
+#p1 .sw{flex:none;width:34px;height:34px;min-height:0;padding:0;border:2px solid #140a2e;box-shadow:0 0 0 2px #7b3fb5}
+#p1 .sw.on{box-shadow:0 0 0 3px #ffe66d}
+.p1name{font-size:10px;color:#ff7ac0;letter-spacing:1px;text-align:left}
+#p1tag{font-size:20px;letter-spacing:8px;text-align:center;text-transform:uppercase;margin-top:4px}
+#p1done{width:100%;max-width:440px;margin:10px 0;padding:14px;background:#ff4fa3;color:#140a2e;border:2px solid #ffe66d}
 #privnote{font-size:8px;line-height:1.7;color:#c9a8f0;margin:8px 0 0;text-align:center}
 .prog{font-size:10px;color:#9fe8e0;text-align:center;margin:8px 0 4px}
 footer .tri{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:6px;max-width:560px;margin:0 auto}
@@ -1205,5 +1307,6 @@ footer #bPause:disabled{opacity:.4}
 .sgrid{grid-template-columns:auto minmax(0,1fr)}
 @media (max-width:360px){#tabs button{font-size:8px;padding:6px 1px;letter-spacing:-.04em}#place button,#opts button{font-size:8px;padding:6px 1px}main{padding:8px 8px}}
 </style>
+<!-- the character screen opens only from Options → Your character, never by itself -->
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script>
 </body></html>
