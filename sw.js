@@ -1,9 +1,11 @@
 // Get Fit Get Lit offline helper. Bump CACHE when the app changes.
-const CACHE = 'getfitgetlit-v8';
+const CACHE = 'getfitgetlit-v10';
 // Exercise animations, redrawn in Aseprite: one sheet per move and body. List each new sheet here.
 const ANIMS = ['bicep', 'bridge', 'bug', 'cable', 'calf', 'cbird', 'cbridge', 'ccalf', 'ccgpush', 'cclimb', 'cdip', 'cflow', 'chest', 'chinge', 'clunge', 'cpike', 'cplank', 'cpush', 'cside', 'csldl', 'csquat', 'cswim', 'curl', 'cwalk', 'cwallsit', 'cwpull', 'cyraise', 'dpress', 'drow', 'ext', 'face', 'floor', 'fly', 'foot', 'goblet', 'irow', 'kick', 'lat', 'legpress', 'out', 'plank', 'pull', 'push', 'raise', 'rdl', 'rfly', 'rrow', 'side', 'single', 'split', 'spress', 'strap', 'thrust']
   .flatMap(k => ['img/' + k + '_m_sheet.png', 'img/' + k + '_f_sheet.png']).concat('img/sprites.json');
-const SHELL = ['./','./index.html','./manifest.json','./retro.woff2','img/icon.png','img/icon-192.png','img/icon-512.png','img/icon-maskable-192.png','img/icon-maskable-512.png', ...ANIMS];
+// Live drawing of body builds (live.js): every move's poses and props, and the two body frames.
+const LIVE = ['live.js', 'img/live/moves.json', 'img/live/bodies.json', 'img/live/owner_m.png', 'img/live/owner_f.png', 'img/live/bg.png'];
+const SHELL = ['./','./index.html','./manifest.json','./retro.woff2','img/icon.png','img/icon-192.png','img/icon-512.png','img/icon-maskable-192.png','img/icon-maskable-512.png', ...ANIMS, ...LIVE];
 self.addEventListener('install', e => {
   // cache: 'reload' skips the browser's own HTTP cache, so a new version never saves an older copy of a file
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));

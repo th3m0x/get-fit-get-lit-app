@@ -51,7 +51,7 @@ input{border:2px solid #2fd6c8;border-radius:4px}
 .tip{border-color:#ff4fa3}
 footer{border-top:3px solid #ff4fa3}footer .t{font-size:13px}footer .row{gap:6px}
 .t{font-size:18px;color:#ffe66d}
-</style></head><body><main><canvas class="banner" id="road" width="192" height="96" role="img" aria-label="Pixel art convertible driving a sunset coast road"></canvas><h1 style="text-transform:none;display:grid;grid-template-columns:1fr 1fr;text-align:center;white-space:nowrap;font-size:min(5.6vw,26px);letter-spacing:0;-webkit-text-stroke:1px currentColor;margin-left:0;margin-right:0"><span>Get Fit</span><span>Get Lit</span></h1>
+</style><script src="live.js"></script></head><body><main><canvas class="banner" id="road" width="192" height="96" role="img" aria-label="Pixel art convertible driving a sunset coast road"></canvas><h1 style="text-transform:none;display:grid;grid-template-columns:1fr 1fr;text-align:center;white-space:nowrap;font-size:min(5.6vw,26px);letter-spacing:0;-webkit-text-stroke:1px currentColor;margin-left:0;margin-right:0"><span>Get Fit</span><span>Get Lit</span></h1>
 <div class="row" id="tabs"></div><div class="row" id="place"></div><p id="calnote" hidden>Calisthenics: body weight only. Your dumbbells and kettlebell are optional extras.</p><div class="row" id="opts"></div>
 
 <div id="codes" hidden></div>
@@ -62,7 +62,7 @@ footer{border-top:3px solid #ff4fa3}footer .t{font-size:13px}footer .row{gap:6px
 </main>
 <footer><div id="legacy" hidden><span id="clock"></span><span id="rest"></span><span id="rl"></span><button id="pz"></button><button id="go"></button><button id="stop"></button></div><div class="tri"><div class="slot" id="slotSet"><div class="t" id="tSet">–</div><div class="sl" id="lSet">set</div></div><div class="slot" id="slotAll"><div class="t" id="tAll">0:00</div><div class="sl">workout</div></div><div class="slot" id="slotRest"><div class="t" id="tRest">–</div><div class="sl" id="lRest">rest</div></div></div><div class="row" id="ctl"><button id="bPause">Pause</button></div><div class="row" id="ctlP" hidden><button id="bRes" class="on">▶ Resume</button><button id="bAgain">↺ Start over</button><button id="bCancel">✕ Cancel</button></div></footer>
 <script>
-const D={"P":{"push":{"n":"Cable pushdown, one arm","i":["img/push_1.jpg","img/push_0.jpg"],"w":"kg","s":["Stand facing the cable, elbow tucked into your side.","Straighten your elbow. Only your forearm moves.","Return slowly over 3 seconds."],"t":"Use a wrist cuff instead of a handle. LEFT first, then right with the same weight.","d":false},"strap":{"n":"Reformer tricep press, one arm","i":["img/strappress_0.png","img/strappress_1.png"],"w":"spring","s":["Lie with head at the strap end, strap in hand, elbow bent 90\u00b0.","Keep the upper arm still and straighten your elbow.","Bend it again slowly."],"t":"LEFT first. Right copies the left. Lightest spring to start.","d":true},"kick":{"n":"Dumbbell kickback, one arm","i":["img/kick_1.jpg","img/kick_0.jpg"],"w":"kg","s":["Support your other hand (open palm) and knee on the box or a bench.","Upper arm level with your body. Straighten the elbow.","Lower slowly."],"t":"LEFT first. Start at 1\u20132 kg.","d":false},"legpress":{"n":"Leg press","i":["img/legpress_0.jpg","img/legpress_1.jpg"],"w":"kg","s":["Back flat on the pad, feet shoulder width on the plate.","Lower until knees are about 90\u00b0.","Press up without snapping knees straight."],"t":"","d":false},"foot":{"n":"Reformer footwork","i":["img/footwork_0.png","img/footwork_1.png"],"w":"springs","s":["Lie down, balls of feet on the bar, knees bent.","Push the carriage out until legs are nearly straight.","Come back slowly."],"t":"Start with 3 springs or what feels medium.","d":true},"thrust":{"n":"Dumbbell glute bridge","i":["img/thrust_0.jpg","img/thrust_1.jpg"],"w":"kg","s":["Lie on your back, knees bent, feet flat. Dumbbell across the front of your hips.","Push through your heels, lift your hips and squeeze for 2 seconds.","Lower slowly."],"t":"Rest the weight just below your hip bones, open palms steadying it. Fold a towel under it if it digs in.","d":false},"bridge":{"n":"Reformer bridge","i":["img/bridge_0.png","img/bridge_1.png"],"w":"springs","s":["Lie down with feet on the bar.","Squeeze glutes and lift your hips.","Lower one bit of your back at a time."],"t":"","d":true},"cable":{"n":"Seated row","i":["img/cable_0.jpg","img/cable_1.jpg"],"w":"kg","s":["Sit tall, knees soft, arms forward.","Pull elbows back past your ribs.","Reach forward slowly."],"t":"Use lifting straps to save your fingers.","d":false},"rrow":{"n":"Reformer seated row","i":["img/row_0.png","img/row_1.png"],"w":"spring","s":["Sit facing the straps, arms forward.","Pull elbows back, shoulders down.","Return slowly."],"t":"Loose grip, or loops over your wrists.","d":true},"chest":{"n":"Chest press machine","i":["img/chest_0.jpg","img/chest_1.jpg"],"w":"kg","s":["Handles level with mid-chest.","Press forward with open palms.","Return until elbows are just behind you."],"t":"","d":false},"floor":{"n":"Dumbbell floor press","i":["img/floor_0.jpg","img/floor_1.jpg"],"w":"kg","s":["Lie on the floor, knees bent.","Press the weights straight up.","Lower until upper arms touch the floor."],"t":"If gripping makes a finger catch, use lighter weights or skip.","d":false},"bug":{"n":"Dead bug","i":["img/bug_0.jpg","img/bug_1.jpg"],"w":"","s":["On your back, arms up, knees over hips.","Reach one leg and the opposite arm away.","Return and swap. Keep your lower back down."],"t":"","d":false,"g":"Core"},"ext":{"n":"Leg extension","i":["img/ext_0.jpg","img/ext_1.jpg"],"w":"kg","s":["Pad on your lower shins, knees at the machine pivot.","Straighten your legs.","Lower slowly."],"t":"","d":false},"goblet":{"n":"Goblet squat","i":["img/goblet_0.jpg","img/goblet_1.jpg"],"w":"kg","s":["Hold one dumbbell at your chest, resting on your palms.","Sit down between your heels.","Stand up."],"t":"","d":false},"curl":{"n":"Seated leg curl","i":["img/curl_0.jpg","img/curl_1.jpg"],"w":"kg","s":["Pad behind your ankles, thigh pad snug.","Curl your heels down and under.","Return slowly."],"t":"","d":false},"out":{"n":"Reformer bridge press-out","i":["img/pressout_0.png","img/pressout_1.png"],"w":"springs","s":["Feet on the bar, lift into a bridge.","Hips up, push the carriage out a little.","Pull it back with your legs."],"t":"Small movement to start.","d":true},"lat":{"n":"Lat pulldown","i":["img/lat_0.jpg","img/lat_1.jpg"],"w":"kg","s":["Thighs under the pads, arms overhead.","Pull the bar to your upper chest.","Let it rise slowly."],"t":"Use lifting straps.","d":false},"drow":{"n":"One-arm dumbbell row","g":"Back","i":[],"w":"kg","s":["Same setup as the kickback: one hand and one knee on the reformer frame or a box, back flat.","Let the dumbbell hang straight down under your shoulder.","Pull your elbow up past your ribs, as if starting a lawnmower slowly.","Lower slowly over 3 seconds."],"t":"LEFT first, then right with the same weight. Start at 4\u20136 kg. Use your lifting straps if your fingers ache.","d":true},"pull":{"n":"Reformer strap pull-down","i":["img/strappull_0.png","img/strappull_1.png"],"w":"spring","s":["Lie with head at the strap end, arms to the ceiling.","Keep arms straight and draw them down to your hips.","Float back up slowly."],"t":"","d":true},"spress":{"n":"Shoulder press machine","i":["img/spress_0.jpg","img/spress_1.jpg"],"w":"kg","s":["Handles at shoulder height.","Press up, palms open against handles.","Lower slowly."],"t":"Start very light for your neck and left arm.","d":false},"dpress":{"n":"One-arm dumbbell shoulder press","i":["img/dpress_0.jpg","img/dpress_1.jpg"],"w":"kg","s":["Weight at your shoulder, stand tall.","Press up without leaning.","Lower slowly."],"t":"LEFT first; right matches it.","d":false},"side":{"n":"Side plank","i":["img/side_0.jpg","img/side_1.jpg"],"w":"","s":["Lie on your side, elbow under shoulder.","Lift your hips into a straight line.","Hold 15\u201330 seconds, then swap."],"t":"Bend your knees to make it easier.","d":false,"g":"Core"},"split":{"n":"Split squat","i":["img/split_0.jpg","img/split_1.jpg"],"w":"kg","s":["One foot forward, one back (back foot up on a box only when ready).","Drop your back knee toward the floor.","Push up through the front foot."],"t":"Start with no weights and the back foot on the floor.","d":false},"single":{"n":"Single-leg bridge","i":["img/single_0.jpg","img/single_1.jpg"],"w":"","s":["On your back, one foot down, other leg up.","Lift your hips.","Lower slowly. Do both sides."],"t":"","d":false},"irow":{"n":"Chest-supported row","i":["img/irow_0.jpg","img/irow_1.jpg"],"w":"kg","s":["Chest on an incline bench, arms hanging.","Pull elbows up and back.","Lower slowly."],"t":"Lifting straps help.","d":false},"fly":{"n":"Pec deck fly","i":["img/fly_1.jpg","img/fly_0.jpg"],"w":"kg","s":["Sit back, arms out, slight elbow bend.","Bring the arms together.","Open slowly, not too far."],"t":"","d":false},"plank":{"n":"Plank","i":["img/plank_0.jpg","img/plank_1.jpg"],"w":"","s":["Forearms down, elbows under shoulders.","Body in one straight line.","Hold 20\u201360 seconds, breathing."],"t":"","d":false,"g":"Core"},"face":{"n":"Face pull","i":["img/face_0.jpg","img/face_1.jpg"],"w":"kg","s":["Cable at face height, arms forward.","Pull toward your face, elbows high.","Return slowly."],"t":"Light weight. Use wrist cuffs if the rope bothers your fingers.","d":false},"rfly":{"n":"Reverse fly","i":["img/rfly_0.jpg","img/rfly_1.jpg"],"w":"kg","s":["Chest on an incline bench or lean forward.","Raise arms out to the sides.","Lower slowly."],"t":"1\u20133 kg is plenty.","d":false},"rdl":{"n":"Dumbbell Romanian deadlift","i":["img/rdl_1.jpg","img/rdl_0.jpg"],"w":"kg","s":["Stand tall, weights in front of thighs.","Push hips back, back flat, to about knee height.","Squeeze glutes to stand."],"t":"","d":false},"bicep":{"n":"Dumbbell curl, one arm","i":["img/bicep_0.jpg","img/bicep_1.jpg"],"w":"kg","s":["Stand or sit tall, weight by your side, palm forward.","Bend your elbow and curl the weight up. Keep your upper arm still.","Lower slowly over 3 seconds."],"t":"LEFT first, then right with the same weight. Hold only as firmly as you need to. Stop if your fingers catch or ache more.","d":false,"g":"Biceps"},"raise":{"n":"Dumbbell side raise","g":"Side shoulders","w":"kg","s":["Stand tall, light weights by your sides.","Raise your arms out to the sides, no higher than your shoulders.","Lower slowly."],"t":"Start at 1\u20132 kg. Stop if you get neck or shoulder pain or tingling. 2 sets is enough if short on time.","i":["img/raise_0.jpg","img/raise_1.jpg"],"d":false},"calf":{"n":"Standing calf raise","g":"Calves","w":"","s":["Stand tall, one hand open on a wall for balance.","Rise onto the balls of your feet and pause.","Lower slowly."],"t":"No weights needed to start. Once easy, do one leg at a time. 2 sets is enough if short on time.","i":["img/calf_0.jpg","img/calf_1.jpg"],"d":false}},"W":{"A":[["push","legpress","thrust","irow","chest","bicep","bug"],["kick","goblet","single","irow","floor","bicep","bug"]],"B":[["push","ext","curl","lat","spress","bicep","raise","calf","side"],["kick","goblet","thrust","irow","dpress","bicep","raise","calf","side"]],"C":[["push","legpress","thrust","irow","fly","bicep","plank"],["kick","split","single","irow","floor","bicep","plank"]],"D":[["push","ext","curl","face","chest","bicep","raise","calf","bug"],["kick","split","rdl","rfly","floor","bicep","raise","calf","bug"]]},"S":["Triceps","Legs","Glutes & hamstrings","Back","Chest & shoulders","Core"]};
+const D={"P":{"push":{"n":"Cable pushdown, one arm","i":["img/push_1.jpg","img/push_0.jpg"],"w":"kg","s":["Stand facing the cable, elbow tucked into your side.","Straighten your elbow. Only your forearm moves.","Return slowly over 3 seconds."],"t":"Use a wrist cuff instead of a handle. LEFT first, then right with the same weight.","d":false},"strap":{"n":"Reformer tricep press, one arm","i":["img/strappress_0.png","img/strappress_1.png"],"w":"spring","s":["Lie with head at the strap end, strap in hand, elbow bent 90\u00b0.","Keep the upper arm still and straighten your elbow.","Bend it again slowly."],"t":"LEFT first. Right copies the left. Lightest spring to start.","d":true},"kick":{"n":"Dumbbell kickback, one arm","i":["img/kick_1.jpg","img/kick_0.jpg"],"w":"kg","s":["Support your other hand (open palm) and knee on the box or a bench.","Upper arm level with your body. Straighten the elbow.","Lower slowly."],"t":"LEFT first. Start at 1\u20132 kg.","d":false},"legpress":{"n":"Leg press","i":["img/legpress_0.jpg","img/legpress_1.jpg"],"w":"kg","s":["Back flat on the pad, feet shoulder width on the plate.","Lower until knees are about 90\u00b0.","Press up without snapping knees straight."],"t":"","d":false},"foot":{"n":"Reformer footwork","i":["img/footwork_0.png","img/footwork_1.png"],"w":"springs","s":["Lie down, balls of feet on the bar, knees bent.","Push the carriage out until legs are nearly straight.","Come back slowly."],"t":"Start with 3 springs or what feels medium.","d":true},"thrust":{"n":"Dumbbell glute bridge","i":["img/thrust_0.jpg","img/thrust_1.jpg"],"w":"kg","s":["Lie on your back, knees bent, feet flat. Dumbbell across the front of your hips.","Push through your heels, lift your hips and squeeze for 2 seconds.","Lower slowly."],"t":"Rest the weight just below your hip bones, open palms steadying it. Fold a towel under it if it digs in.","d":false},"bridge":{"n":"Reformer bridge","i":["img/bridge_0.png","img/bridge_1.png"],"w":"springs","s":["Lie down with feet on the bar.","Squeeze glutes and lift your hips.","Lower one bit of your back at a time."],"t":"","d":true},"cable":{"n":"Seated row","i":["img/cable_0.jpg","img/cable_1.jpg"],"w":"kg","s":["Sit tall, knees soft, arms forward.","Pull elbows back past your ribs.","Reach forward slowly."],"t":"Use lifting straps to save your fingers.","d":false},"rrow":{"n":"Reformer seated row","i":["img/row_0.png","img/row_1.png"],"w":"spring","s":["Sit facing the straps, arms forward.","Pull elbows back, shoulders down.","Return slowly."],"t":"Loose grip, or loops over your wrists.","d":true},"chest":{"n":"Chest press machine","i":["img/chest_0.jpg","img/chest_1.jpg"],"w":"kg","s":["Handles level with mid-chest.","Press forward with open palms.","Return until elbows are just behind you."],"t":"","d":false},"floor":{"n":"Dumbbell floor press","i":["img/floor_0.jpg","img/floor_1.jpg"],"w":"kg","s":["Lie on the floor, knees bent.","Press the weights straight up.","Lower until upper arms touch the floor."],"t":"If gripping makes a finger catch, use lighter weights or skip.","d":false},"bug":{"n":"Dead bug","i":["img/bug_0.jpg","img/bug_1.jpg"],"w":"","s":["On your back, arms up, knees over hips.","Reach one leg and the opposite arm away.","Return and swap. Keep your lower back down."],"t":"","d":false,"g":"Core"},"ext":{"n":"Leg extension","i":["img/ext_0.jpg","img/ext_1.jpg"],"w":"kg","s":["Pad on your lower shins, knees at the machine pivot.","Straighten your legs.","Lower slowly."],"t":"","d":false},"goblet":{"n":"Goblet squat","i":["img/goblet_0.jpg","img/goblet_1.jpg"],"w":"kg","s":["Hold one dumbbell at your chest, resting on your palms.","Sit down between your heels.","Stand up."],"t":"","d":false},"curl":{"n":"Seated leg curl","i":["img/curl_0.jpg","img/curl_1.jpg"],"w":"kg","s":["Pad behind your ankles, thigh pad snug.","Curl your heels down and under.","Return slowly."],"t":"","d":false},"out":{"n":"Reformer bridge press-out","i":["img/pressout_0.png","img/pressout_1.png"],"w":"springs","s":["Feet on the bar, lift into a bridge.","Hips up, push the carriage out a little.","Pull it back with your legs."],"t":"Small movement to start.","d":true},"lat":{"n":"Lat pulldown","i":["img/lat_0.jpg","img/lat_1.jpg"],"w":"kg","s":["Thighs under the pads, arms overhead.","Pull the bar to your upper chest.","Let it rise slowly."],"t":"Use lifting straps.","d":false},"drow":{"n":"One-arm dumbbell row","g":"Back","i":[],"w":"kg","s":["Same setup as the kickback: one hand and one knee on the reformer frame or a box, back flat.","Let the dumbbell hang straight down under your shoulder.","Pull your elbow up past your ribs, as if starting a lawnmower slowly.","Lower slowly over 3 seconds."],"t":"LEFT first, then right with the same weight. Start at 4\u20136 kg. Use your lifting straps if your fingers ache.","d":true},"pull":{"n":"Reformer strap pull-down","i":["img/strappull_0.png","img/strappull_1.png"],"w":"spring","s":["Lie with head at the strap end, arms to the ceiling.","Keep arms straight and draw them down to your hips.","Float back up slowly."],"t":"","d":true},"spress":{"n":"Shoulder press machine","i":["img/spress_0.jpg","img/spress_1.jpg"],"w":"kg","s":["Handles at shoulder height.","Press up, palms open against handles.","Lower slowly."],"t":"Start very light for your neck and left arm.","d":false},"dpress":{"n":"One-arm dumbbell shoulder press","i":["img/dpress_0.jpg","img/dpress_1.jpg"],"w":"kg","s":["Weight at your shoulder, stand tall.","Press up without leaning.","Lower slowly."],"t":"LEFT first; right matches it.","d":false},"side":{"n":"Side plank","i":["img/side_0.jpg","img/side_1.jpg"],"w":"","s":["Lie on your side, elbow under shoulder.","Lift your hips into a straight line.","Hold 15\u201330 seconds, then swap."],"t":"Bend your knees to make it easier.","d":false,"g":"Core"},"split":{"n":"Split squat","i":["img/split_0.jpg","img/split_1.jpg"],"w":"kg","s":["One foot forward, one back (back foot up on a box only when ready).","Drop your back knee toward the floor.","Push up through the front foot."],"t":"Start with no weights and the back foot on the floor.","d":false},"single":{"n":"Single-leg bridge","i":["img/single_0.jpg","img/single_1.jpg"],"w":"","s":["On your back, one foot down, other leg up.","Lift your hips.","Lower slowly. Do both sides."],"t":"","d":false},"irow":{"n":"Chest-supported row","i":["img/irow_0.jpg","img/irow_1.jpg"],"w":"kg","s":["Chest on an incline bench, arms hanging.","Pull elbows up and back.","Lower slowly."],"t":"Lifting straps help.","d":false},"fly":{"n":"Pec deck fly","i":["img/fly_1.jpg","img/fly_0.jpg"],"w":"kg","s":["Sit back, arms out, slight elbow bend.","Bring the arms together.","Open slowly, not too far."],"t":"","d":false},"plank":{"n":"Plank","i":["img/plank_0.jpg","img/plank_1.jpg"],"w":"","s":["Forearms down, elbows under shoulders.","Body in one straight line.","Hold 20\u201360 seconds, breathing."],"t":"","d":false,"g":"Core"},"face":{"n":"Face pull","i":["img/face_0.jpg","img/face_1.jpg"],"w":"kg","s":["Cable at face height, arms forward.","Pull toward your face, elbows high.","Return slowly."],"t":"Light weight. Use wrist cuffs if the rope bothers your fingers.","d":false},"rfly":{"n":"Reverse fly","i":["img/rfly_0.jpg","img/rfly_1.jpg"],"w":"kg","s":["Chest on an incline bench or lean forward.","Raise arms out to the sides.","Lower slowly."],"t":"1\u20133 kg is plenty.","d":false},"rdl":{"n":"Dumbbell Romanian deadlift","i":["img/rdl_1.jpg","img/rdl_0.jpg"],"w":"kg","s":["Stand tall, weights in front of thighs.","Push hips back, back flat, to about knee height.","Squeeze glutes to stand."],"t":"","d":false},"bicep":{"n":"Dumbbell curl, one arm","i":["img/bicep_0.jpg","img/bicep_1.jpg"],"w":"kg","s":["Stand or sit tall, weight by your side, palm forward.","Bend your elbow and curl the weight up. Keep your upper arm still.","Lower slowly over 3 seconds."],"t":"LEFT first, then right with the same weight. Hold only as firmly as you need to. Stop if your fingers catch or ache more.","d":false,"g":"Biceps"},"raise":{"n":"Dumbbell side raise","g":"Side shoulders","w":"kg","s":["Stand tall, light weights by your sides.","Raise your arms out to the sides, no higher than your shoulders.","Lower slowly."],"t":"Start at 1\u20132 kg. Stop if you get neck or shoulder pain or tingling. 2 sets is enough if short on time.","i":["img/raise_0.jpg","img/raise_1.jpg"],"d":false},"calf":{"n":"Standing calf raise","g":"Calves","w":"","s":["Stand tall, one hand open on a wall for balance.","Rise onto the balls of your feet and pause.","Lower slowly."],"t":"No weights needed to start. Once easy, do one leg at a time. 2 sets is enough if short on time.","i":["img/calf_0.jpg","img/calf_1.jpg"],"d":false}},"W":{"A":[["push","legpress","thrust","irow","chest","bicep","bug"],["kick","goblet","single","irow","floor","bicep","bug"]],"B":[["push","ext","curl","lat","spress","bicep","raise","calf","side"],["bkick","bgob","thrust","birow","dpress","bband","raise","calf","side"]],"C":[["push","legpress","thrust","irow","fly","bicep","plank"],["kick","split","single","irow","bfloor","bicep","plank"]],"D":[["push","ext","curl","face","chest","bicep","raise","calf","bug"],["bkick","split","rdl","rfly","floor","bband","braise","calf","bug"]]},"S":["Triceps","Legs","Glutes & hamstrings","Back","Chest & shoulders","Core"]};
 Object.values(D.P).forEach(x=>{x.i=[]}); // the moving pictures replace the still photos
 const SIDE={push:'arm',strap:'arm',kick:'arm',drow:'arm',bicep:'arm',dpress:'arm',split:'leg',single:'leg',side:'side'};
 // ---- calisthenics: body-weight workouts, kit optional ----
@@ -88,13 +88,25 @@ cbird:{n:"Bird dog",g:"Core",w:"",alt:1,i:[],d:false,s:["On hands and knees, han
 cclimb:{n:"Slow mountain climber",g:"Core",w:"",alt:1,i:[],d:false,s:["Start at the top of a push-up.","Bring one knee toward your chest, then step it back.","Swap legs. Keep your hips level."],t:"Slow and steady works your core harder than fast."},
 ccalf:{n:"Single-leg calf raise",g:"Calves",w:"",i:[],d:false,s:["Stand on one foot, hands on a wall.","Rise high onto the ball of your foot.","Lower slowly over 3 seconds."],t:"LEFT foot first. Easier: both feet. Harder: heel hanging off a step."}});
 D.W.A.push(["cflow","cdip","csquat","cbridge","cyraise","cpush","bicep","cplank"]);
-D.W.B.push(["cflow","ccgpush","clunge","csldl","cwpull","cpike","bicep","cbird","ccalf"]);
-D.W.C.push(["cflow","cdip","cwallsit","chinge","cswim","cpush","bicep","cclimb"]);
-D.W.D.push(["cflow","ccgpush","clunge","cbridge","cwpull","cwalk","bicep","cside","ccalf"]);
+D.W.B.push(["cflow","ccgpush","clunge","csldl","cwpull","cpike","bband","cbird","ccalf"]);
+D.W.C.push(["cflow","cdip","cwallsit","chinge","cswim","bcpush","bicep","cclimb"]);
+D.W.D.push(["cflow","ccgpush","clunge","bcbridge","cwpull","cwalk","bband","cside","ccalf"]);
 Object.assign(SIDE,{clunge:'leg',csldl:'leg',cside:'side',ccalf:'leg'});
+// ---- resistance band variants: same animation as their dumbbell/bodyweight counterpart (see x.art), new text ----
+Object.assign(D.P,{
+bband:{n:"Resistance band curl, one arm",g:"Biceps",w:"band",art:"bicep",i:[],d:false,s:["Stand tall with one end of the band under your foot, handle in hand, palm forward.","Bend your elbow and curl the handle up. Keep your upper arm still.","Lower slowly over 3 seconds."],t:"LEFT first, then right. Shorten your grip on the band or stand on more of it for extra resistance. Stop if your fingers catch or ache more."},
+bkick:{n:"Resistance band tricep kickback, one arm",g:"Triceps",w:"band",art:"kick",i:[],d:false,s:["Anchor the band under the supporting hand or knee on the box or a bench.","Upper arm level with your body. Straighten your elbow against the band.","Return slowly."],t:"LEFT first. A shorter length of band gives more resistance."},
+bgob:{n:"Resistance band squat",g:"Legs",w:"band",art:"goblet",i:[],d:false,s:["Stand on the middle of the band, feet shoulder width, holding a handle at each shoulder.","Sit your hips back and down between your heels.","Stand up through your whole foot."],t:"Stand on more of the band for extra resistance."},
+birow:{n:"Resistance band row",g:"Back",w:"band",art:"irow",i:[],d:false,s:["Loop the band around a low, sturdy anchor behind you and lie chest-down on an incline bench, arms hanging.","Pull your elbows up and back.","Return slowly."],t:"Lifting straps help if your grip tires first."},
+bfloor:{n:"Resistance band chest press",g:"Chest & shoulders",w:"band",art:"floor",i:[],d:false,s:["Lie on the floor with the band looped behind your upper back, an end in each hand at chest height.","Press straight up.","Lower until upper arms touch the floor."],t:"Choke up on the band (shorten it) for more resistance."},
+braise:{n:"Resistance band lateral raise",g:"Side shoulders",w:"band",art:"raise",i:[],d:false,s:["Stand on the middle of the band, a handle in each hand by your sides.","Raise your arms out to the sides, no higher than your shoulders.","Lower slowly."],t:"Stand on less of the band to start. Stop if you get neck or shoulder pain or tingling. 2 sets is enough if short on time."},
+bcbridge:{n:"Resistance band glute bridge",g:"Glutes & hamstrings",w:"band",art:"cbridge",i:[],d:false,s:["On your back, knees bent, feet flat, a small loop band around your thighs just above your knees.","Push your knees out against the band as you push through your heels and lift your hips, squeezing for 2 seconds.","Lower slowly."],t:"Keep gentle outward pressure on the band the whole time."},
+bcpush:{n:"Resistance band push-up",g:"Chest & shoulders",w:"band",art:"cpush",i:[],d:false,s:["Loop the band across your upper back, an end gripped under each hand on the floor.","Lower your chest toward the floor, elbows angled back.","Push the floor away against the band."],t:"Easier: hands on the box, or knees down."}});
+Object.assign(SIDE,{bband:'arm',bkick:'arm'});
 let s={w:'A',p:0,open:-1,done:{},kg:{},start:0,end:0,label:'rest',sets:2,pauseAt:0,rec:0,ok:{},sd:{}};
 s.sd=s.sd||{};
 function markSide(id,n,sd,v){const A=s.sd[id]=s.sd[id]||[];const a=A[n]=A[n]||[false,false];a[sd]=v;const d=s.done[id]=s.done[id]||[];d[n]=!!(a[0]&&a[1]);save();return a}
+const FRESH=localStorage.getItem('wk')==null&&localStorage.getItem('char')==null; // a brand-new player: show the setup
 try{Object.assign(s,JSON.parse(localStorage.getItem('wk')||'{}'))}catch(e){}
 if(!(s.p>=0&&s.p<=2))s.p=0;
 s.open=-1; // every exercise card starts closed
@@ -108,14 +120,14 @@ function draw(){
  $('codes').style.display=s.p==0?'block':'none';
  $('list').replaceChildren(...D.W[s.w][s.p].map((k,i)=>{
   const x=D.P[k],id=s.w+s.p+i,d=s.done[id]||[],full=d.filter((v,n)=>v&&n<s.sets).length>=s.sets;
-  const c=el('div',{className:'card'+(full?' done':'')},el('button',{className:'head',onclick:()=>{s.open=s.open==i?-1:i;save();draw();document.querySelectorAll('.card')[i].scrollIntoView({block:'start'})}},el('span',{className:'n'},full?'✓':String(i+1)),el('span',{},x.n,el('small',{},(x.g||D.S[i])+(s.ok[id]?' · checked':'')+(s.kg[k]?' · last: '+s.kg[k]+' '+x.w:'')))));
+  const c=el('div',{className:'card'+(full?' done':'')},el('button',{className:'head',onclick:()=>{s.open=s.open==i?-1:i;save();draw();document.querySelectorAll('.card')[i].scrollIntoView({block:'start'})}},el('span',{className:'n'},full?'✓':String(i+1)),el('span',{},x.n,el('small',{},(x.g||D.S[i])+(s.ok[id]?' · checked':'')+(s.kg[k]?' · last: '+s.kg[k]+(x.w!='band'?' '+x.w:''):'')))));
   if(s.open==i){
    const b=el('div',{className:'body'});
    b.append(el('div',{className:'pics'+(big?' big':''),onclick:()=>{big=!big;draw()}},...x.i.map((u,n)=>el('figure',{},el('img',{src:u,alt:x.n+(n?' finish':' start')}),el('figcaption',{},n?'2. Move':'1. Start')))),el('figcaption',{},'Tap a picture to change its size'),el('ol',{},...x.s.map(t=>el('li',{},t))));
    if(x.t)b.append(el('p',{className:'tip'},x.t));
-   if(SIDE[k])b.append(el('div',{className:'sidebox'}));else if(x.w)b.append(el('label',{},(x.opt?'Extra weight (kg), optional':x.w=='kg'?'Weight (kg)':'Spring setting')+' – saved',el('input',{value:s.kg[k]||'',placeholder:x.opt?'blank = body weight':'',inputMode:x.w=='kg'?'decimal':'text',oninput:e=>{s.kg[k]=e.target.value;save()}})));
+   if(SIDE[k])b.append(el('div',{className:'sidebox'}));else if(x.w)b.append(el('label',{},(x.opt?'Extra weight (kg), optional':x.w=='kg'?'Weight (kg)':x.w=='band'?'Resistance band':'Spring setting')+' – saved',el('input',{value:s.kg[k]||'',placeholder:x.opt?'blank = body weight':x.w=='band'?'e.g. Orange band':'',inputMode:'text',oninput:e=>{s.kg[k]=e.target.value;save()}})));
    if(s.rec){b.append(el('p',{className:'tip'},'Recce mode: no timers. Find the kit, set it up, try the move, then tick it off.'),el('button',{className:s.ok[id]?'on':'',style:'width:100%',onclick:()=>{s.ok[id]=!s.ok[id];save();draw()}},(s.ok[id]?'✓ ':'')+'I know it and have the kit'))}
-   else{b.append(el('button',{className:'on',style:'width:100%',onclick:()=>{const n=Array.from({length:s.sets},(_,n)=>n).find(n=>!d[n]);if(n===undefined)return;let c={id,n,side:-1};if(SIDE[k]){const A=s.sd[id]||[],ns=Array.from({length:s.sets},(_,q)=>q);let z=0,m=ns.find(q=>!(A[q]||[])[0]);if(m===undefined){z=1;m=ns.find(q=>!(A[q]||[])[1])}c={id,n:m,side:z}}s.cur=c;if(!s.start)s.start=Date.now();timer(5,'get ready')}},'▶ Start 60-second set'));
+   else{b.append(el('button',{className:'on',style:'width:100%',onclick:()=>{const n=Array.from({length:s.sets},(_,n)=>n).find(n=>!d[n]);if(n===undefined)return;let c={id,n,side:-1};if(SIDE[k]){const A=s.sd[id]||[],ns=Array.from({length:s.sets},(_,q)=>q);let z,m;for(const q of ns){const a=A[q]||[];if(!a[0]){m=q;z=0;break}if(!a[1]){m=q;z=1;break}}c={id,n:m,side:z}}s.cur=c;if(!s.start)s.start=Date.now();timer(5,'get ready')}},'▶ Start 60-second set'));
    if(!SIDE[k])b.append(el('div',{className:'row'},...Array.from({length:s.sets},(_,n)=>el('button',{className:'set'+(d[n]?' on':''),onclick:()=>{d[n]=!d[n];s.done[id]=d;if(!s.start)s.start=Date.now();if(d[n])timer(90,'rest');save();draw()}},(d[n]?'✓ ':'')+'Set '+(n+1)))))}
    if(i<D.W[s.w][s.p].length-1)b.append(el('button',{className:'on',style:'width:100%',onclick:()=>{s.open=i+1;save();draw();document.querySelectorAll('.card')[i+1].scrollIntoView()}},'Next exercise →'));
    c.append(b)}
@@ -297,7 +309,7 @@ function win(){const w=document.createElement('div');w.id='win';w.setAttribute('
 function decorate(){const cards=[...document.querySelectorAll('.card')];
  cards.forEach(c=>{const h=c.querySelector('.head');h.append(icon(h.querySelector('small').textContent.split(' · ')[0]))});
  const k=s.w+s.p,all=cards.length&&cards.every(c=>c.classList.contains('done'));
- cards.forEach((c,n)=>{const b=c.querySelector('.body'),key=D.W[s.w][s.p][n];if(b&&D.P[key]&&(b.querySelector('.pics+figcaption')?.remove(),b.querySelector('.pics')?.remove(),true))b.prepend(s.p==2&&SKETCH.D[key]&&!SPRITE.has(key)?skBox(key):Object.assign(SPRITE.el(key,'Pixel animation: '+D.P[key].n),{style:'width:100%;aspect-ratio:4/3;object-fit:contain;display:block;margin-bottom:8px;image-rendering:pixelated;border:2px solid #ff4fa3;box-sizing:border-box'}))});
+ cards.forEach((c,n)=>{const b=c.querySelector('.body'),key=D.W[s.w][s.p][n];if(b&&D.P[key]&&(b.querySelector('.pics+figcaption')?.remove(),b.querySelector('.pics')?.remove(),true))b.prepend(s.p==2&&SKETCH.D[key]&&!SPRITE.has(key)?skBox(key):Object.assign(SPRITE.el(D.P[key].art||key,'Pixel animation: '+D.P[key].n),{style:'width:100%;aspect-ratio:4/3;object-fit:contain;display:block;margin-bottom:8px;image-rendering:pixelated;border:2px solid #ff4fa3;box-sizing:border-box'}))});
  cards.forEach(fitAnim);
  if(s.open<0)window._lo=-1;else if(s.open!==window._lo){window._lo=s.open;const oc=cards[s.open];if(oc)requestAnimationFrame(()=>oc.scrollIntoView({block:'start'}))}
  if(all&&s.won!=k){s.won=k;save();win()}else if(!all&&s.won==k){s.won=null;save()}}
@@ -324,8 +336,16 @@ const CHAR=(()=>{
    {n:'Ginger',s:'#c0602a',r:R('#5a200e #8a3a18 #b85a26 #d47a38 #e89a50'),dot:'#a04a20',brow:'#8a3a18'},
    {n:'Grey',s:'#9a9aa6',r:R('#3a3a40 #5a5a64 #7a7a86 #9a9aa6 #babac4'),dot:'#7a7a80',brow:'#5a5a64'}],
   eye:[{n:'Dark',o:'eye'},{n:'Blue',c:'#58b0ff'},{n:'Green',c:'#4ad07a'},{n:'Brown',c:'#8a5a32'},{n:'Hazel',c:'#b09040'},{n:'Grey',c:'#a8b0c0'}],
-  tank:COLS,shorts:COLS,shoes:COLS,body:[{n:'Man',v:'m'},{n:'Woman',v:'f'}]};
- const D={skin:1,hair:1,eye:0,tank:0,shorts:1,shoes:2,body:0,stubble:true,tattoo:true,tag:''},K='char';
+  tank:COLS,shorts:COLS,shoes:COLS,
+  // bodies: the two drawn frames, a mix, ready-made builds (p: part sizes 1-5, drawn live by live.js), and the player's own
+  body:[{n:'Body 1',v:'m'},{n:'Body 2',v:'f'},{n:'Mix it up',v:'mix'},
+   {n:'Slim',v:'f',p:{chest:2,bust:2,belly:1,hips:1,thigh:1,calf:1,arms:1}},{n:'Curvy',v:'f',p:{chest:3,bust:4,belly:3,hips:4,thigh:4,calf:3,arms:3}},
+   {n:'Plus size',v:'f',p:{chest:4,bust:5,belly:5,hips:5,thigh:5,calf:4,arms:4}},{n:'Lean',v:'m',p:{chest:2,bust:1,belly:1,hips:1,thigh:2,calf:2,arms:2}},
+   {n:'In between',v:'m',p:{chest:3,bust:2,belly:3,hips:3,thigh:4,calf:3,arms:3}},{n:'Strong',v:'m',p:{chest:5,bust:1,belly:2,hips:2,thigh:4,calf:4,arms:5}},
+   {n:'Big',v:'m',p:{chest:4,bust:1,belly:5,hips:3,thigh:5,calf:4,arms:4}},{n:'Your own',v:'custom'}]};
+ // each frame's own shape in part sizes, where fine-tuning starts
+ const PDEF={m:{chest:3,bust:1,belly:2,hips:3,thigh:3,calf:3,arms:3,feet:3},f:{chest:3,bust:3,belly:2,hips:3,thigh:2,calf:2,arms:2,feet:3}};
+ const D={skin:1,hair:1,eye:0,tank:0,shorts:1,shoes:2,body:0,base:'f',parts:null,style:null,stubble:true,tattoo:true,tag:''},K='char';
  let st=Object.assign({},D);try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
  // night = the same colour under neon light: shadows sink into purple, highlights pick up pink
@@ -339,8 +359,19 @@ const CHAR=(()=>{
   const e=OPT.eye[st.eye]||OPT.eye[0];if(!e.o)P.eye=night?grade(e.c,3):e.c;
   return P}
  const swatch=(k,o,base)=>o.s?o.s:k=='eye'?(o.o?base.day.eye:o.c):(o.o?base.day[o.o]:o.r)[2];
- return{OPT,D,get:()=>st,set(p){Object.assign(st,p);save()},reset(){Object.assign(st,D,{tag:st.tag,body:st.body});save()},
-  fresh:()=>localStorage.getItem(K)==null,save,palette,swatch,body:()=>(OPT.body[st.body]||OPT.body[0]).v,sig:()=>[st.skin,st.hair,st.eye,st.tank,st.shorts,st.shoes,st.body].join()};
+ // which body to draw: {base: 'm'|'f', parts: null (the drawn frame, from its sprite sheets) | {part: 1-5} (drawn live)}
+ // hair: a hairstyle (live.js HAIR), or null for the frame's own (Body 1 short, Body 2 ponytail)
+ // norm: keeps only the parts that differ from the frame's own shape (null if none), so an untouched part
+ // looks exactly like the drawn frame and a build with no changes uses the frame's sprite sheets
+ function norm(base,p){if(!p)return null;const d=PDEF[base],o={};for(const k in p)if(p[k]!=d[k])o[k]=p[k];return Object.keys(o).length?o:null}
+ function hair(base){return st.style&&typeof LIVE!='undefined'&&st.style!=LIVE.HAIR_OWN[base]?st.style:null}
+ function build(){const o=OPT.body[st.body]||OPT.body[0];let b;
+  if(o.v=='mix')b={base:BOARD.all().length%2?'f':'m',parts:null};
+  else if(o.v=='custom')b={base:st.base||'f',parts:norm(st.base||'f',st.parts)};
+  else b={base:o.v,parts:norm(o.v,o.p)};
+  b.hair=hair(b.base);return b}
+ return{OPT,D,PDEF,build,norm,hair,get:()=>st,set(p){Object.assign(st,p);save()},reset(){Object.assign(st,D,{tag:st.tag,body:st.body,base:st.base,parts:st.parts,style:st.style});save()},
+  fresh:()=>localStorage.getItem(K)==null,save,palette,swatch,body:()=>build().base,sig:()=>[st.skin,st.hair,st.eye,st.tank,st.shorts,st.shoes,st.body,JSON.stringify(build())].join()};
 })();
 // --- live pixel sprites: each exercise is one sheet of colour-slot codes, coloured here from CHAR ---
 const SPRITE=(()=>{
@@ -367,8 +398,12 @@ const SPRITE=(()=>{
  function soon(c){const x=c.getContext('2d'),B=meta.base[c.dataset.mode||(DAY?'day':'night')].bg;x.fillStyle=B.top;x.fillRect(0,0,128,96);x.fillStyle=B.floor;x.fillRect(0,78,128,18);x.fillStyle=B.line;x.fillRect(0,78,128,1);
   x.fillStyle=B.line;x.font='8px Retro,monospace';x.textAlign='center';x.fillText('ANIMATION',64,38);x.fillText('COMING SOON',64,52)}
  // a canvas that plays the exercise and stops by itself once it leaves the page; data-mode="day|night" pins the palette
- function el(key,label){const c=document.createElement('canvas');c.className='anim';c.width=128;c.height=96;c.setAttribute('role','img');c.setAttribute('aria-label',label);
-  let rk=key;load().then(()=>{const b=key+'_'+CHAR.body();if(meta.anims[b])rk=b;if(!meta.anims[rk]){soon(c);throw 0}return sheet(rk)}).then(sh=>{c.width=sh.a.w;c.height=sh.a.h;const x=c.getContext('2d');let i=0;
+ function el(key,label,pin){const c=document.createElement('canvas');c.className='anim';c.width=128;c.height=96;c.setAttribute('role','img');c.setAttribute('aria-label',label);
+  let rk=key;load().then(()=>{const bd=typeof pin=='string'?{base:pin,parts:null}:(pin||CHAR.build());
+   // a build of the player's own: drawn live from the move's poses (live.js); the two drawn frames: their sprite sheets
+   if((bd.parts||bd.hair)&&typeof LIVE!='undefined'&&LIVE.has(key)){rk=key+'~'+bd.base+JSON.stringify(bd.parts)+(bd.hair||'');
+    return sheets[rk]||(sheets[rk]=LIVE.frames(key,bd).then(r=>({a:r.a,codes:r.codes,noTat:null})).catch(()=>{delete sheets[rk];rk=key+'_'+bd.base;return sheet(rk)}))}
+   const b=key+'_'+bd.base;if(meta.anims[b])rk=b;if(!meta.anims[rk]){soon(c);throw 0}return sheet(rk)}).then(sh=>{c.width=sh.a.w;c.height=sh.a.h;const x=c.getContext('2d');let i=0;
    const tick=()=>{if(i&&!c.isConnected)return;const fs=frames(rk,sh,c.dataset.mode||(DAY?'day':'night')),n=i%sh.a.n;x.putImageData(fs[n],0,0);i++;c._t=setTimeout(tick,sh.a.dur[n])};
    c._redraw=()=>{clearTimeout(c._t);i=Math.max(0,i-1);tick()};tick()}).catch(()=>{});
   return c}
@@ -385,13 +420,13 @@ function creator(first){
   const redraw=()=>{const c=stage.querySelector('canvas');if(c&&c._redraw)c._redraw();paint()};
   const row=(label,k)=>{const r=el('div',{className:'p1row'},el('span',{className:'p1l'},label));
    CHAR.OPT[k].forEach((o,i)=>r.append(el('button',{className:'sw'+(st[k]==i?' on':''),title:o.n,ariaLabel:label+': '+o.n,style:'background:'+CHAR.swatch(k,o,base),onclick:()=>{CHAR.set({[k]:i});redraw()}})));return r};
-  const bodyRow=()=>el('div',{className:'row'},...CHAR.OPT.body.map((o,i)=>el('button',{className:st.body==i?'on':'',ariaPressed:String(st.body==i),onclick:()=>{CHAR.set({body:i});stage.replaceChildren(prev());paint()}},o.n)));
+  const bodyRow=()=>bodyPicker(()=>stage.replaceChildren(prev()),false);
   const tag=el('input',{id:'p1tag',value:st.tag||'',maxLength:3,placeholder:'AAA',autocomplete:'off',autocapitalize:'characters',ariaLabel:'Your initials, 3 letters',
    oninput:()=>{tag.value=tag.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,3);CHAR.set({tag:tag.value})}});
   function paint(){ctl.replaceChildren(
-   bodyRow(),row('SKIN','skin'),row('HAIR','hair'),row('EYES','eye'),row('TOP','tank'),row('SHORTS','shorts'),row('SHOES','shoes'),
-   el('div',{className:'row'},el('button',{onclick:()=>{const O=CHAR.OPT,p=k=>Math.floor(Math.random()*O[k].length);CHAR.set({skin:p('skin'),hair:p('hair'),eye:p('eye'),tank:p('tank'),shorts:p('shorts'),shoes:p('shoes')});redraw()}},'🎲 Random'),
-    el('button',{onclick:()=>{CHAR.reset();redraw()}},'↺ Original')))}
+   bodyRow(),row('SKIN','skin'),row('HAIR','hair'),el('div',{className:'p1row'},el('span',{className:'p1l'},'HAIRSTYLE'),styleRow(()=>{stage.replaceChildren(prev());paint()})),row('EYES','eye'),row('TOP','tank'),row('SHORTS','shorts'),row('SHOES','shoes'),
+   el('div',{className:'row'},el('button',{onclick:()=>{randomLook();stage.replaceChildren(prev());paint()}},'🎲 Random'),
+    el('button',{onclick:()=>{CHAR.reset();stage.replaceChildren(prev());paint()}},'↺ Original')))}
   const sky=el('button',{onclick:()=>{mode=mode=='day'?'night':'day';sky.textContent=mode=='day'?'☀ Day':'☾ Night';const c=stage.querySelector('canvas');c.dataset.mode=mode;if(c._redraw)c._redraw()}},mode=='day'?'☀ Day':'☾ Night');
   stage.append(prev());paint();
   w.append(el('h2',{},'PLAYER 1'),el('p',{className:'p1sub'},first?'Make your character. You can change it any time in Options.':'Tap the picture to see another move.'),
@@ -400,6 +435,99 @@ function creator(first){
   document.body.append(w);
  });
 }
+// --- your finished workouts, arcade style: best times per workout and place, kept on the phone ---
+const BOARD=(()=>{const K='hs',VEN=['GYM','HOME','BODY'];
+ const all=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}};
+ const add=t=>{const a=all();a.push({w:s.w,p:s.p,t,d:Date.now(),i:CHAR.get().tag||'AAA'});try{localStorage.setItem(K,JSON.stringify(a.slice(-300)))}catch(e){}};
+ const row=(n,who,t)=>el('div',{className:'hsr'},el('span',{},['1ST','2ND','3RD'][n]),typeof who=='string'?el('span',{},who):who,el('span',{},t));
+ function table(w=s.w,p=s.p){const a=all(),top=a.filter(r=>r.w==w&&r.p==p).sort((x,y)=>x.t-y.t).slice(0,3);
+  return el('div',{className:'hs'},el('div',{className:'hst'},'BEST TIMES · WORKOUT '+w+' · '+VEN[p]),...[0,1,2].map(n=>row(n,top[n]?top[n].i:'???',top[n]?fmt(top[n].t):'--:--')),
+   el('div',{className:'hsn'},a.length+' WORKOUT'+(a.length==1?'':'S')+' FINISHED'))}
+ return{all,add,row,table}})();
+function randomLook(){const O=CHAR.OPT,p=k=>Math.floor(Math.random()*O[k].length);CHAR.set({skin:p('skin'),hair:p('hair'),eye:p('eye'),tank:p('tank'),shorts:p('shorts'),shoes:p('shoes'),style:LIVE.HAIR[Math.floor(Math.random()*LIVE.HAIR.length)]})}
+// --- hairstyle: any style on any body ---
+function styleRow(onPick){if(typeof LIVE=='undefined'||!LIVE.HAIR)return el('span',{});   // an older live.js: no styles
+ const st=CHAR.get(),cur=st.style||LIVE.HAIR_OWN[CHAR.build().base];
+ return el('div',{className:'bprow stylerow'},...LIVE.HAIR.map(h=>el('button',{className:cur==h?'on':'',ariaPressed:String(cur==h),
+  onclick:()=>{CHAR.set({style:h});onPick()}},h[0].toUpperCase()+h.slice(1))))}
+// --- choosing a body: the ready-made builds, then fine-tuning each part (1 = smallest .. 5 = biggest) ---
+const PARTN={chest:'SHOULDERS',bust:'CHEST',belly:'BELLY',hips:'HIPS',thigh:'THIGHS',calf:'CALVES',arms:'ARMS',feet:'FEET'};
+function bodyPicker(onPick,pics){
+ const O=CHAR.OPT.body,CU=O.length-1,w=el('div',{className:'bp'});let open=CHAR.get().body==CU,mixT=0,refocus=null;
+ const pick=()=>{onPick();draw()};
+ // a build as drawn for the cards: its own parts, the player's hairstyle
+ const pinOf=(base,parts)=>({base,parts:CHAR.norm(base,parts),hair:CHAR.hair(base)});
+ function draw(){clearInterval(mixT);const st=CHAR.get(),grid=el('div',{className:pics?'frbuilds three':'bprow'});
+  O.forEach((o,i)=>{if(i==CU&&!st.parts)return;      // "Your own" shows once there is one
+   const on=st.body==i,pin=o.v=='mix'?pinOf('m',null):o.v=='custom'?pinOf(st.base||'f',st.parts):pinOf(o.v,o.p);
+   const b=el('button',{className:(pics?'frbc':'')+(on?' on':''),ariaPressed:String(on),onclick:()=>{CHAR.set({body:i});open=open&&i==CU;pick()}});
+   if(pics){const crop=el('div',{className:'frcrop'},SPRITE.el('calf',o.n,pin));b.append(crop,el('span',{},o.n.toUpperCase(),...(o.v=='mix'?[el('small',{},'new body each workout')]:[])));
+    if(o.v=='mix'){let f=0;mixT=setInterval(()=>{if(!b.isConnected)return clearInterval(mixT);f^=1;crop.replaceChildren(SPRITE.el('calf',o.n,pinOf(f?'f':'m',null)))},2600)}}
+   else b.textContent=o.n;
+   grid.append(b)});
+  // opening the editor changes nothing; the first part changed makes "Your own", starting from the body picked
+  const ft=el('button',{className:'bpft',ariaExpanded:String(open),onclick:()=>{open=!open;draw()}},(open?'▾ ':'▸ ')+'Fine-tune each part');
+  w.replaceChildren(grid,ft,...(open?[editor()]:[]));
+  if(refocus){const f=[...w.querySelectorAll('button')].find(x=>x.ariaLabel==refocus&&!x.disabled);if(f)f.focus({preventScroll:true});refocus=null}}
+ function editor(){const st=CHAR.get(),cur=CHAR.build(),own=st.body==CU,base=own?(st.base||'f'):cur.base,
+   p=Object.assign({},CHAR.PDEF[base],own?st.parts:cur.parts);
+  const set=(k,v,lab)=>{p[k]=v;CHAR.set({body:CU,base,parts:Object.assign({},p)});tune([660+v*110],.05);refocus=lab;pick()};
+  const ed=el('div',{className:'bped'});
+  if(pics)ed.append(el('div',{className:'frstage'},SPRITE.el('goblet','Your player')));
+  // a new frame keeps the parts changed so far and takes the new frame's own shape for the rest
+  const frame=b=>{const q=Object.assign({},CHAR.PDEF[b]);for(const k in p)if(p[k]!=CHAR.PDEF[base][k])q[k]=p[k];
+   CHAR.set({body:CU,base:b,parts:q});refocus='Frame '+(b=='m'?1:2);pick()};
+  ed.append(el('div',{className:'bppart'},el('span',{className:'bpl'},'FRAME'),...['m','f'].map((b,i)=>el('button',{className:'bpfr'+(base==b?' on':''),ariaLabel:'Frame '+(i+1),ariaPressed:String(base==b),
+    onclick:()=>frame(b)},String(i+1)))),
+   ...LIVE.PARTS.map(k=>{const v=p[k];return el('div',{className:'bppart'},el('span',{className:'bpl'},PARTN[k]),
+    el('button',{ariaLabel:PARTN[k]+' smaller',disabled:v<=1,onclick:()=>set(k,v-1,PARTN[k]+' smaller')},'◀'),
+    el('span',{className:'bpdots',role:'img',ariaLabel:PARTN[k]+' '+v+' of 5'},...[1,2,3,4,5].map(n=>el('i',{className:n<=v?'on':''}))),
+    el('button',{ariaLabel:PARTN[k]+' bigger',disabled:v>=5,onclick:()=>set(k,v+1,PARTN[k]+' bigger')},'▶'))}));
+  return ed}
+ draw();return w}
+// --- first run: five short screens, initials → body → look → where → start ---
+function setup(){
+ if(document.getElementById('fr'))return;
+ SPRITE.load().then(()=>{
+  const st=CHAR.get(),base=SPRITE.meta().base,AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const VEN=[['🏋️','GYM','Machines, cables and dumbbells'],['🏠','HOME','Dumbbells and a kettlebell'],['🤸','BODY','No equipment at all']];
+  let step=0,mixT=0;const tag=((st.tag||'')+'AAA').slice(0,3).split('');
+  // a re-run (Options) starts from the player as they are; ✕ puts everything back as it was
+  const first=!localStorage.getItem('setup'),was=JSON.stringify(CHAR.get()),wasP=s.p;
+  const w=el('div',{id:'fr',role:'dialog',ariaLabel:'Set up your player'}),body=el('div',{className:'frbody'}),nav=el('div',{className:'frnav'});
+  const beep=()=>tune([988,1319],.06);
+  const head=(t,sub)=>[el('div',{className:'frst'},'STAGE '+(step+1)+'-5'),el('div',{className:'frdots'},...[0,1,2,3,4].map(i=>el('i',{className:i<=step?'on':''}))),el('h2',{},t),...(sub?[el('p',{className:'frsub'},sub)]:[])];
+  const screens=[
+   ()=>{const me=el('span',{},tag.join('')),sync=()=>{me.textContent=tag.join('')};
+    const slots=tag.map((ch,i)=>{const inp=el('input',{value:ch,ariaLabel:'Initial '+(i+1)+' of 3',autocomplete:'off',autocapitalize:'characters',spellcheck:false,
+      // typed or pasted letters fill this box and the ones after it
+      onfocus:()=>inp.select(),onkeydown:e=>{if(e.key=='Backspace'&&i>0){e.preventDefault();slots[i-1].inp.focus()}},oninput:()=>{let v=inp.value.toUpperCase();if(v.length>1&&v[0]==tag[i])v=v.slice(1);const L=v.replace(/[^A-Z]/g,'').slice(0,3-i).split('');
+       L.forEach((c,j)=>{tag[i+j]=c;slots[i+j].inp.value=c});inp.value=tag[i];if(L.length){sync();const nx=slots[i+L.length];if(nx)nx.inp.focus();else inp.blur()}}});
+     const bump=d=>{tag[i]=AZ[(AZ.indexOf(tag[i])+d+26)%26];inp.value=tag[i];sync();beep()};
+     const box=el('div',{className:'frslot'},el('button',{ariaLabel:'Letter '+(i+1)+' up',onclick:()=>bump(1)},'▲'),inp,el('button',{ariaLabel:'Letter '+(i+1)+' down',onclick:()=>bump(-1)},'▼'));box.inp=inp;return box});
+    return[...head('PLAYER 1','Enter your initials, like an arcade high score.'),el('div',{className:'frgrow'},el('div',{className:'frini'},...slots),
+     el('div',{className:'hs'},el('div',{className:'hst'},'YOUR BEST TIMES GO HERE'),BOARD.row(0,me,'--:--'),BOARD.row(1,'???','--:--'),BOARD.row(2,'???','--:--')))]},
+   ()=>[...head('PICK A BODY',"It's only how your player looks. Change it any time."),bodyPicker(()=>{},true)],
+   ()=>{let prev=SPRITE.el('goblet','Your player');const stage=el('div',{className:'frstage'},prev),box=el('div',{}),redraw=()=>{if(prev._redraw)prev._redraw()};
+    const restage=()=>stage.replaceChildren(prev=SPRITE.el('goblet','Your player'));
+    const swatches=([l,k])=>el('div',{className:'frrow'},el('span',{className:'frl'},l),
+     ...CHAR.OPT[k].map((o,i)=>el('button',{className:'sw'+(st[k]==i?' on':''),title:o.n,ariaLabel:l+': '+o.n,ariaPressed:String(st[k]==i),style:'background:'+CHAR.swatch(k,o,base),onclick:()=>{CHAR.set({[k]:i});rows();redraw()}})));
+    const rows=()=>box.replaceChildren(swatches(['SKIN','skin']),swatches(['HAIR','hair']),el('div',{className:'frrow'},el('span',{className:'frl'},'STYLE'),styleRow(()=>{restage();rows();beep()})),
+     ...[['TOP','tank'],['SHORTS','shorts'],['SHOES','shoes']].map(swatches));
+    rows();return[...head('YOUR LOOK'),stage,box,el('button',{className:'frrnd',onclick:()=>{randomLook();restage();rows();beep()}},'🎲 Random')]},
+   ()=>[...head('WHERE DO YOU TRAIN?','Picks your moves. Swap any day on the main screen.'),el('div',{className:'frgrow'},...VEN.map((v,i)=>el('button',{className:'frven'+(s.p==i?' on':''),ariaPressed:String(s.p==i),onclick:()=>{s.p=i;s.open=-1;save();beep();show()}},el('span',{className:'e'},v[0]),el('span',{},v[1],el('small',{},v[2])))))],
+   ()=>{const k=(D.W.A[s.p]||D.W.A[0])[0];return[...head('READY PLAYER '+tag.join('')),el('div',{className:'frstage'},SPRITE.el(k,'Your player doing '+D.P[k].n)),
+    el('div',{className:'frsum'},...[['FIRST UP','WORKOUT '+(first?'A':s.w)],['WHERE',VEN[s.p][1]],['SETS',s.sets+' EACH'],['TIMERS','SET + REST']].map(([a,b])=>el('div',{},el('span',{},a),el('b',{},b)))),
+    el('p',{className:'frsub'},s.p==2?'Body weight only. Follow your player and the timers.':"First time through, type the weight you used. Next workout it's waiting for you.")]}];
+  function show(){clearInterval(mixT);body.replaceChildren(...screens[step]());const last=step==4;
+   nav.replaceChildren(...(step?[el('button',{className:'frback',onclick:()=>{step--;show()}},'◀ Back')]:[]),el('button',{className:'frgo',onclick:()=>{if(last)finish();else{step++;beep();show()}}},last?'PRESS START ▶':'NEXT ▶'));
+   if(step==0)nav.append(el('button',{className:'frskip',onclick:()=>{if(first){randomLook();CHAR.set({body:Math.random()<.5?0:1})}step=4;show()}},first?'Skip: give me a random player':'Skip to the end'));
+   w.scrollTop=0}
+  const done=()=>{CHAR.set({tag:tag.join('')});CHAR.save();try{localStorage.setItem('setup','1')}catch(e){}clearInterval(mixT);w.remove();draw()};
+  function finish(){if(first)s.w='A';s.open=-1;save();done();tune([523,659,784,1047],.1)}
+  const cancel=()=>{CHAR.set(JSON.parse(was));if(s.p!=wasP){s.p=wasP;s.open=-1;save()}try{localStorage.setItem('setup','1')}catch(e){}clearInterval(mixT);w.remove();draw()};
+  w.append(el('button',{className:'frx',ariaLabel:'Close setup without saving',onclick:cancel},'✕'),body,nav);document.body.append(w);show();
+ })}
 const plain=draw;draw=function(){plain();decorate()};decorate();
 document.addEventListener('click',e=>{if(e.target.closest('.set'))tune([988,1319],.08)},true);
 </script>
@@ -727,7 +855,10 @@ function herHead(cx,cy,f,p){
 }
 // front-facing person. p: {l,r: hand offsets from each shoulder, le/re elbows, face:-1,0,1, mouth, lift, shades, step, swing, blink}
 let pLay=null,pLay2=null;
-function person(who,x,p){
+// 'me' is the player: their own pixel character, once live.js and the sprite data are in. Anything else, and
+// until then, the figure drawn here in code.
+function person(who,x,p){const r=who=='me'?PL.draw(x,p):null;return r||drawn(who,x,p)}
+function drawn(who,x,p){
  const base0=GY-(p.lift||0);
  g.fillStyle='rgba(0,0,0,.3)';g.fillRect(Math.round(x-9),GY-1,18,2);
  const mk=()=>typeof OffscreenCanvas!='undefined'?new OffscreenCanvas(W*2,H*2):document.createElement('canvas');
@@ -779,6 +910,48 @@ function personDraw(who,x,p){
  return{hands,sy,hy,x};
 }
 
+
+// ---- the player's own pixel character (live.js), at one sprite pixel per half scene pixel ----
+// The same drawing the exercises use, in the player's build and colours, on a see-through background. The sprite
+// frame is 128x96 with the figure standing on (64, 88); here that point stands on the ground at x.
+const PL=(()=>{
+ const FW=128,FH=96,AX=64,AY=88,POSE={stand:{}};
+ const CODE=new Uint8Array(256);for(let i=1;i<=45;i++)CODE[i]=i;   // live.js palette index -> app colour slot
+ Object.entries({46:51,47:52,48:53,49:55,50:56,51:57,52:58}).forEach(([a,b])=>CODE[a]=b);
+ const rgba=h=>{const n=parseInt(h.slice(1),16);return((255<<24)|((n&255)<<16)|(n&0xff00)|(n>>16))>>>0};
+ let meta=null,luts={},cache={},sig='';
+ if(typeof LIVE!='undefined'&&typeof SPRITE!='undefined')
+  Promise.all([LIVE.load(),SPRITE.load()]).then(()=>{meta=SPRITE.meta()}).catch(()=>{});   // not cached yet: the drawn figure stays
+ function lut(mode){const P=CHAR.palette(mode,meta.base),L=new Uint32Array(256);let c=1;
+  meta.ramps.forEach(s=>P[s].forEach(v=>L[c++]=rgba(v)));meta.single.forEach(s=>L[c++]=rgba(P[s]));meta.bg.forEach(s=>L[c++]=rgba(P.bg[s]));
+  L[0]=0;return L}                                                  // slot 0: see-through, no gym behind them
+ // one pose, drawn once and kept: only the build and the light change, and only between workouts
+ function make(pose,mode){
+  const bd=CHAR.build(),B=LIVE.body(bd.base,bd.parts),hh=LIVE.hairHead(bd.base,bd.hair)||{},e=new Uint8Array(FW*FH);
+  const T=LIVE.rig(B,pose),img=LIVE.frame(B,T,LIVE.data().owner[bd.base],e,e,{toe:B.toe,head:hh.head,isHead:hh.isHead});
+  const L=luts[mode]||(luts[mode]=lut(mode)),im=new ImageData(FW,FH),u=new Uint32Array(im.data.buffer);
+  let x0=FW,x1=0,y0=FH;
+  for(let i=0;i<FW*FH;i++){const v=img[i];if(!v)continue;u[i]=L[CODE[v]];
+   const x=i%FW,y=(i/FW)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y}
+  const c=document.createElement('canvas');c.width=FW;c.height=FH;c.getContext('2d').putImageData(im,0,0);
+  return{c,x0,x1,y0,T}}
+ const half=v=>Math.round(v*2)/2;
+ function draw(x,p){
+  if(!meta)return null;
+  const mode=dk>=.5?'day':'night',s2=CHAR.sig()+'|'+mode;
+  if(s2!=sig){sig=s2;cache={};luts={}}
+  let f=cache.stand;
+  if(!f){try{f=cache.stand=make(POSE.stand,mode)}catch(e){meta=null;return null}}
+  x=half(x);const gy=half(GY-(p.lift||0)),face=p.face>0?1:-1;                 // the sprite is drawn facing right
+  const w=(f.x1-f.x0+1)/2;
+  g.fillStyle='rgba(0,0,0,.3)';g.fillRect(Math.round(x-w/2-1),GY-1,Math.round(w+2),2);
+  const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
+  g.save();g.translate(x,0);g.scale(face,1);g.drawImage(f.c,-AX/2,gy-AY/2,FW/2,FH/2);g.restore();
+  g.imageSmoothingEnabled=sm;
+  const T=f.T,at=(fx,fy)=>[x+face*(fx-AX)/2,gy+(fy-AY)/2],hand=at(T.arm.hand[0],T.arm.hand[1]);
+  return{hands:[hand,hand],sy:at(0,T.arm.shoulder[1])[1],hy:gy-(AY-f.y0)/2,x}}
+ return{draw}
+})();
 
 function backdrop(){
  const top=['#1b0b3a','#2d0f55','#4a1468','#72197a','#a31f7f','#d42c80','#ff4f81','#ff7a6b'],day=['#2f7fe0','#3b8ee8','#4a9df0','#5cadf5','#70bdf8','#88ccfa','#a2dafc','#bfe8ff'];
@@ -929,11 +1102,11 @@ function pick(){const keys=Object.keys(ACTS);let seen=[];try{seen=JSON.parse(loc
  pool.sort(()=>Math.random()-.5);const out=pool.slice(0,3);last=seen.concat(out);try{localStorage.setItem('fin',JSON.stringify(last))}catch(e){}return out}
 function finale(){
  if(document.getElementById('fin'))return;
- const time=s.start?fmt(Math.floor(((s.pauseAt||Date.now())-s.start)/1000)):'';s.start=0;s.pauseAt=0;s.end=0;s.cur=null;save();
+ const secs=s.start?Math.floor(((s.pauseAt||Date.now())-s.start)/1000):0,time=secs?fmt(secs):'';if(secs>=60)BOARD.add(secs);s.start=0;s.pauseAt=0;s.end=0;s.cur=null;save();
  const w=el('div',{id:'fin',role:'dialog'}),cv=el('canvas',{width:W*2,height:H*2}),cap=el('h2',{},'');g=cv.getContext('2d');g.setTransform(2,0,0,2,0,0);g.imageSmoothingEnabled=false;
  let t0,tag,shown;
  const go=()=>{plan=pick();shades=false;t0=performance.now();tag=null;shown=-1;tune([196,185,175,165],.2)};
- w.append(cv,cap,el('p',{},'Workout '+s.w+(time?' in '+time:'')+'. Grab some water and stretch it out.'),
+ w.append(cv,cap,el('p',{},'Workout '+s.w+(time?' in '+time:'')+'. Grab some water and stretch it out.'),BOARD.table(),
   el('div',{className:'row'},el('button',{className:'on',onclick:go},'Play again'),el('button',{onclick:()=>w.remove()},'Close')));
  document.body.append(w);go();
  const loop=now=>{if(!w.isConnected)return;const t=Math.max(0,(now-t0)/1000),text=scene(t);if(text!=tag){tag=text;cap.textContent=text}
@@ -1023,10 +1196,10 @@ function history(k){return live().filter(e=>e.k==k&&e.d!=(s.sessDate||'')).slice
 const hit=(r,t)=>r&&r.length>=s.sets&&r.every(v=>v!=null&&v>=t);
 function nextInfo(){const log=live();if(!log.length)return null;const last=log.reduce((a,b)=>b.d>=a.d?b:a);
  return{last,next:'ABCD'['ABCD'.indexOf(last.w)+1&3]}}
-const amt=(kg,u)=>kg?kg+' '+(u||''):'';
+const amt=(kg,u)=>kg?kg+(u&&u!='band'?' '+u:''):'';
 const list=r=>r&&r.length?r.map(v=>v==null?'?':v).join(', '):'–';
 function line(e){if(e.side)return['L','R'].map((L,z)=>{const a=amt(z?e.kgR:e.kg,e.unit);return L+' '+(a?a.trim():'body weight')}).join(' · ');
- return e.kg?(e.kg+' '+(e.unit||'')).trim():'body weight'}
+ return e.kg?amt(e.kg,e.unit).trim():'body weight'}
 const wsave=()=>{s.kgT=Date.now();save();sync();cloudQ('kg')};
 function enhance(){
  if(freshDay()){draw();return}
@@ -1043,15 +1216,15 @@ function enhance(){
  const sw=SIDE[k],WORK=60;
  // timed sets, not reps: every set is the 60-second work timer, then the 90-second rest
  const goal=el('div',{className:'goal'},'🎯 '+(x.goal?x.goal:sw?s.sets+' sets of '+WORK+' seconds on each '+sw+'.':s.sets+' sets of '+WORK+' seconds'+each(k)+'.'));
- if(sw)goal.append(el('br'),'That is '+s.sets+' left sets and '+s.sets+' right sets. Do your left sets first, then your right. Rest after every set.');
+ if(sw)goal.append(el('br'),'That is '+s.sets+' left sets and '+s.sets+' right sets, alternating: left, right, left, right. Rest after every set.');
  if(k=='bug'||x.alt)goal.append(el('br'),'1 set = both sides, swapping as you go.');
  if(!x.goal)goal.append(el('br'),'Pick a weight you can keep moving for the full '+WORK+' seconds.');
  // the dotted target box was removed on request (he uses the timers, not reps)
  const sbox=b.querySelector('.sidebox');
  if(sbox){const LR=['Left','Right'],kk=[k,k+'~R'];
-  if(x.w)sbox.append(el('label',{},(x.opt?'Extra weight (kg), optional':x.w=='kg'?'Weight (kg)':'Spring setting')+' – saved'),
+  if(x.w)sbox.append(el('label',{},(x.opt?'Extra weight (kg), optional':x.w=='kg'?'Weight (kg)':x.w=='band'?'Resistance band':'Spring setting')+' – saved'),
    el('div',{className:'wrow'},...[0,1].map(z=>el('label',{className:'wcell'},el('span',{className:'sl'},LR[z]),
-    el('input',{value:s.kg[kk[z]]||'',placeholder:z?(s.kg[k]||'same'):(x.opt?'none':''),inputMode:x.w=='kg'?'decimal':'text',oninput:e=>{s.kg[kk[z]]=e.target.value;wsave()}})))));
+    el('input',{value:s.kg[kk[z]]||'',placeholder:z?(s.kg[k]||'same'):(x.opt?'none':x.w=='band'?'e.g. Orange band':''),inputMode:'text',oninput:e=>{s.kg[kk[z]]=e.target.value;wsave()}})))));
   if(!s.rec){const g=el('div',{className:'sgrid'});
    [0,1].forEach(z=>{g.append(el('span',{className:'sh'},(z?'RIGHT ':'LEFT ')+sw.toUpperCase()));
     for(let n=0;n<s.sets;n++){const a=((s.sd[id]||[])[n])||[],key=id+'LR'[z],r=s.reps[key]||(s.reps[key]=[]);
@@ -1182,7 +1355,7 @@ const pd=draw;draw=function(){pd();addSound()};addSound();session()})();
 // --- options menu ---
 const place=$$('place'),menu=el('div',{id:'menu',hidden:true}),mb=el('button',{id:'menubtn'},'☰ Options');
 place.after(mb,menu);
-menu.append(el('div',{className:'row'},el('button',{id:'p1btn',onclick:()=>creator()},'🎮 Your character')),$$('calnote'),$$('opts'),$$('codes'),el('p',{id:'recnote'},'Recce: a practice run with no timers, to find each machine and set it up.'),el('p',{id:'privnote'},'Privacy: your weights, sets and progress are saved only on this phone. There is no account and no tracking, and nothing you log is sent anywhere. The app is hosted on GitHub Pages, which may log visits like any website. Deleting the app or clearing this site\u2019s data erases everything.'));
+menu.append(el('div',{className:'row'},el('button',{id:'p1btn',onclick:()=>creator()},'🎮 Your character'),el('button',{id:'frbtn',onclick:()=>setup()},'▶ Run setup again')),$$('calnote'),$$('opts'),$$('codes'),el('p',{id:'recnote'},'Recce: a practice run with no timers, to find each machine and set it up.'),el('p',{id:'privnote'},'Privacy: your weights, sets and progress are saved only on this phone. There is no account and no tracking, and nothing you log is sent anywhere. The app is hosted on GitHub Pages, which may log visits like any website. Deleting the app or clearing this site\u2019s data erases everything.'));
 mb.onclick=()=>{menu.hidden=!menu.hidden;mb.textContent=menu.hidden?'☰ Options':'✕ Close options';mb.classList.toggle('on',!menu.hidden)};
 // --- timers remember their full length so they can count up ---
 const LEN={rest:90,work:60,'get ready':5,'warm-up':300};
@@ -1219,11 +1392,11 @@ function render(){const now=s.pauseAt||Date.now(),act=s.end?s.label:'',D_=dur();
  const f=document.querySelector('footer');f.classList.toggle('paused',!!s.pauseAt);
  $$('ctl').hidden=!!s.pauseAt;$$('ctlP').hidden=!s.pauseAt;
  $$('bPause').disabled=!(s.start||s.end);
- $$('bAgain').textContent=s.end?'↺ Start over':'↺ Reset clock';$$('bCancel').textContent=s.end?'✕ Cancel':'✕ End workout'}
+ $$('bAgain').textContent=s.end?'↺ Start over':'↺ Reset clock';$$('bCancel').textContent=s.end?'✕ Cancel':'🏁 End workout'}
 $$('bPause').onclick=()=>{if(s.start||s.end){s.pauseAt=Date.now();save();tick();render()}};
 $$('bRes').onclick=()=>{if(s.pauseAt)resume();tick();render()};
 $$('bAgain').onclick=()=>{if(s.pauseAt)resume();if(s.end)s.end=Date.now()+dur()*1000;else if(s.start)s.start=Date.now();save();tick();render()};
-$$('bCancel').onclick=()=>{if(s.pauseAt)resume();if(s.end){s.end=0;s.cur=null;s.label='rest';restDone=false}else{s.start=0}save();tick();draw();render()};
+$$('bCancel').onclick=()=>{if(s.pauseAt)resume();if(s.end){s.end=0;s.cur=null;s.label='rest';restDone=false;prevAct=''}else{window.fin?fin.finale():s.start=0}save();tick();draw();render()};
 setInterval(render,200);draw();render()})();
 </script>
 <style id="phonefit">
@@ -1307,6 +1480,55 @@ footer #bPause:disabled{opacity:.4}
 .sgrid{grid-template-columns:auto minmax(0,1fr)}
 @media (max-width:360px){#tabs button{font-size:8px;padding:6px 1px;letter-spacing:-.04em}#place button,#opts button{font-size:8px;padding:6px 1px}main{padding:8px 8px}}
 </style>
-<!-- the character screen opens only from Options → Your character, never by itself -->
+<style>
+#fr{position:fixed;inset:0;z-index:20;background:linear-gradient(#140a2e,#2a0f4d);overflow:auto;display:flex;flex-direction:column;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));text-align:center}
+.frbody{width:100%;max-width:420px;flex:1 0 auto;display:flex;flex-direction:column;gap:8px}
+.frst{font-size:8px;color:#2fd6c8;letter-spacing:1px}
+.frdots{display:flex;gap:5px;justify-content:center}.frdots i{width:9px;height:9px;background:#3a1a6a;display:block}.frdots i.on{background:#ff4fa3}
+#fr h2{font-size:16px;line-height:1.5;color:#ffe66d;text-shadow:3px 3px 0 #ff2e93;margin:2px 0}
+.frsub{font-size:9px;line-height:1.7;color:#9fe8e0;margin:0}
+.frgrow{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.frini{display:flex;gap:12px;justify-content:center}
+.frslot{display:flex;flex-direction:column;gap:4px;align-items:center}
+.frslot input{width:60px;height:70px;font-size:32px;text-align:center;color:#ffe66d;background:#140a2e;border:3px solid #2fd6c8;padding:0;caret-color:transparent}
+.frslot input:focus{border-color:#ff4fa3;outline:none}
+.frslot button{width:60px;padding:2px 0;font-size:10px}
+.hs{width:85%;max-width:300px;margin:8px auto 0;border-top:2px dashed #7b3fb5;padding-top:8px;font-size:9px;line-height:1.8;color:#c9a8f0}
+.hsr{display:grid;grid-template-columns:4.5em 1fr auto;text-align:left;white-space:nowrap}.hsr span:last-child{text-align:right}
+.hst{color:#2fd6c8;font-size:8px;margin-bottom:4px}.hsn{color:#ffe66d;font-size:8px;margin-top:4px}
+.frbuilds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.frbc{display:flex;flex-direction:column;gap:6px;padding:6px;font-size:10px;align-items:stretch}
+.frbc.wide{grid-column:span 2;flex-direction:row;align-items:center}.frbc.wide .frcrop{width:46%}.frbc.wide>span{flex:1}
+.frbc small{display:block;font-size:8px;line-height:1.6;opacity:.85}
+.frcrop{overflow:hidden;aspect-ratio:3/4;border:2px solid #2fd6c8;border-radius:3px;background:#58b0f2}
+.frcrop canvas{height:100%;width:auto;max-width:none;margin-left:-38%;image-rendering:pixelated;display:block}
+.frstage canvas{width:100%;aspect-ratio:4/3;display:block;image-rendering:pixelated;border:2px solid #2fd6c8;box-sizing:border-box}
+.frrow{display:flex;align-items:center;gap:3px;margin:3px 0}
+.frl{flex:0 0 48px;text-align:left;font-size:8px;color:#2fd6c8}
+#fr .sw{flex:0 1 22px;width:22px;height:22px;box-sizing:border-box;min-height:0;padding:0;border:2px solid #140a2e;box-shadow:0 0 0 2px #7b3fb5}#fr .sw.on{box-shadow:0 0 0 3px #ffe66d}
+.frrnd{margin-top:4px}
+.frven{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;font-size:12px}
+.frven .e{font-size:26px;font-family:system-ui!important}.frven small{display:block;font-size:8px;line-height:1.6;opacity:.85}
+.frsum{border:2px dashed #7b3fb5;border-radius:4px;padding:8px 10px;font-size:10px;line-height:1.9}.frsum div{display:flex;justify-content:space-between}.frsum b{color:#ffe66d;font-weight:normal}
+.frnav{width:100%;max-width:420px;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.frgo{flex:1;padding:14px;font-size:13px;background:#ffe66d;color:#1b0b3a;border-color:#ff4fa3}
+.frskip{flex:0 0 100%;background:none;border:0;color:#9a8ac8;font-size:9px;text-decoration:underline}
+.frx{position:absolute;top:calc(8px + env(safe-area-inset-top));right:10px;background:none;border:0;color:#9a8ac8;font-size:14px}
+#fin .hs{margin-bottom:8px}
+.bp{display:flex;flex-direction:column;gap:8px;width:100%}
+.frbuilds.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.frbuilds.three .frbc{min-width:0}
+.frbuilds.three .frcrop{aspect-ratio:4/5}.frbuilds.three .frcrop canvas{margin-left:-31%}
+.frbuilds.three .frbc{padding:4px;font-size:8px;gap:4px}.frbuilds.three .frbc small{font-size:6px}
+.bprow{display:flex;flex-wrap:wrap;gap:6px}.bprow button{flex:1 1 30%;font-size:9px;padding:8px 4px}
+.bpft{font-size:9px;padding:8px}
+.stylerow{flex:1;gap:4px}.stylerow button{flex:1 1 auto;font-size:8px;padding:6px 3px;min-height:0}
+.bped{display:flex;flex-direction:column;gap:4px;border:2px dashed #7b3fb5;border-radius:4px;padding:8px}
+.bppart{display:flex;align-items:center;gap:6px}
+.bpl{flex:0 0 78px;text-align:left;font-size:8px;color:#2fd6c8}
+.bppart button{padding:4px 10px;font-size:10px;min-height:0}.bppart button:disabled{opacity:.35}
+.bpfr{flex:1}
+.bpdots{flex:1;display:flex;gap:3px;justify-content:center}.bpdots i{flex:1;max-width:22px;height:10px;background:#3a1a6a;display:block}.bpdots i.on{background:#ff4fa3}
+</style>
+<script>if(FRESH&&!localStorage.getItem('setup'))setTimeout(setup,300);</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script>
 </body></html>

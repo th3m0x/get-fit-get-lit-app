@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFGL first-run sketch</title>
+<style>
+@font-face{font-family:'Retro';src:url(../retro.woff2) format('woff2')}
+*{box-sizing:border-box;font-family:'Retro',monospace}
+body{margin:0;padding:24px;background:linear-gradient(#140a2e,#2a0f4d) fixed;color:#f4ecff;font-size:10px;line-height:1.8}
+.top{max-width:1650px;margin:0 auto 18px;color:#ffe66d;font-size:12px}
+.top small{display:block;color:#c8b8ee;font-size:9px}
+.phones{display:flex;flex-wrap:wrap;gap:22px;justify-content:center}
+.phone{width:300px;height:620px;border:3px solid #7b3fb5;border-radius:28px;background:linear-gradient(#140a2e,#2a0f4d);padding:22px 16px 18px;display:flex;flex-direction:column;box-shadow:6px 6px 0 #ff2e9366;position:relative}
+.no{position:absolute;top:-14px;left:16px;background:#ffe66d;color:#1b0b3a;padding:0 8px;border-radius:3px;font-size:9px}
+.stage{color:#2fd6c8;font-size:8px;text-align:center;letter-spacing:1px}
+.dots{display:flex;gap:5px;justify-content:center;margin:2px 0 10px}.dots i{width:8px;height:8px;background:#3a1a6a;display:block}.dots i.on{background:#ff4fa3}
+h2{margin:0 0 4px;text-align:center;color:#ffe66d;font-size:15px;line-height:1.5;font-weight:normal;text-shadow:2px 2px 0 #ff2e93}
+p{margin:6px 0;color:#d8ccf4;text-align:center;font-size:9px}
+.grow{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
+button{background:#22104a;color:#f4ecff;border:2px solid #7b3fb5;border-radius:4px;padding:9px 6px;font-size:10px;cursor:pointer}
+button.on{background:#ff4fa3;border-color:#ffe66d;color:#1b0b3a}
+.go{background:#ffe66d;color:#1b0b3a;border-color:#ff4fa3;font-size:13px;padding:12px;width:100%}
+.skip{background:none;border:0;color:#8a7ab8;font-size:8px;padding:6px;text-decoration:underline}
+canvas{image-rendering:pixelated;display:block;width:100%;border:2px solid #2fd6c8;border-radius:3px;background:#58b0f2}
+/* initials */
+.ini{display:flex;gap:12px;justify-content:center}
+.slot{display:flex;flex-direction:column;align-items:center;gap:4px}
+.slot b{width:54px;height:62px;border:3px solid #2fd6c8;border-radius:4px;display:grid;place-items:center;font-size:30px;color:#ffe66d;font-weight:normal;background:#140a2e}
+.slot b.cur{border-color:#ff4fa3;animation:bl 1s steps(1) infinite}@keyframes bl{50%{border-color:#140a2e}}
+.slot button{width:54px;padding:2px 0;font-size:9px}
+.hs{margin:4px auto 0;border-top:2px dashed #7b3fb5;padding-top:8px;width:85%;font-size:8px;color:#c8b8ee}
+.hs div{display:flex;justify-content:space-between}
+/* build cards */
+.builds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bc{padding:5px;display:flex;flex-direction:column;gap:5px;align-items:stretch;text-align:center;font-size:9px}
+.bc.wide{grid-column:span 2;flex-direction:row;align-items:center}.bc.wide .crop{width:50%}.bc.wide span{flex:1}
+.crop{overflow:hidden;aspect-ratio:3/4;border:2px solid #2fd6c8;border-radius:3px;background:#58b0f2}.crop canvas{border:0;height:100%;width:auto;max-width:none;margin-left:-38%}
+.bc span small{display:block;font-size:7px;line-height:1.6;opacity:.85}
+/* colours */
+.rowc{display:flex;align-items:center;gap:4px;margin:3px 0}
+.rowc .l{width:54px;font-size:8px;color:#2fd6c8}
+.sw{width:22px;height:22px;padding:0;border-radius:3px}
+.sw.on{outline:2px solid #ffe66d;outline-offset:1px;border-color:#1b0b3a}
+/* venues */
+.ven{display:flex;align-items:center;gap:10px;text-align:left;padding:10px}
+.ven .e{font-size:24px;font-family:system-ui}.ven small{display:block;font-size:8px;opacity:.85;line-height:1.6}
+.sum{border:2px dashed #7b3fb5;border-radius:4px;padding:6px 8px;font-size:9px;color:#f4ecff}
+.sum div{display:flex;justify-content:space-between}.sum b{color:#ffe66d;font-weight:normal}
+.notes{max-width:1650px;margin:26px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.notes div{border:2px solid #7b3fb5;border-radius:4px;padding:10px;font-size:9px;color:#d8ccf4}
+.notes b{color:#ffe66d;font-weight:normal}
+</style></head><body>
+<div class="top">FIRST-RUN SETUP · SKETCH v1<small>Tap things: the screens work. Everything here can be changed later in Options.</small></div>
+<div class="phones">
+
+<!-- 1 initials -->
+<section class="phone"><span class="no">1</span>
+ <div class="stage">STAGE 1-5</div><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+ <h2>PLAYER 1</h2><p>Enter your initials, like an arcade high score.</p>
+ <div class="grow">
+  <div class="ini" id="ini"></div>
+  <div class="hs"><div><span>1ST</span><span id="hs1">AAA</span><span>12 WORKOUTS</span></div><div><span>2ND</span><span>???</span><span>---</span></div><div><span>3RD</span><span>???</span><span>---</span></div></div>
+ </div>
+ <button class="go">NEXT ▶</button>
+</section>
+
+<!-- 2 build -->
+<section class="phone"><span class="no">2</span>
+ <div class="stage">STAGE 2-5</div><div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+ <h2>PICK A BODY</h2><p>It's only how your player looks.</p>
+ <div class="grow">
+  <div class="builds">
+   <button class="bc" data-b="m"><div class="crop"><canvas data-k="calf" data-b="m"></canvas></div><span>BODY 1</span></button>
+   <button class="bc" data-b="f"><div class="crop"><canvas data-k="calf" data-b="f"></canvas></div><span>BODY 2</span></button>
+   <button class="bc wide" data-b="mix"><div class="crop"><canvas data-k="calf" data-b="mix"></canvas></div><span>MIX IT UP<small>a new body each workout</small></span></button>
+  </div>
+ </div>
+ <button class="go">NEXT ▶</button>
+</section>
+
+<!-- 3 colours -->
+<section class="phone"><span class="no">3</span>
+ <div class="stage">STAGE 3-5</div><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+ <h2>YOUR LOOK</h2>
+ <canvas data-k="goblet" data-b="pick" style="margin-bottom:6px"></canvas>
+ <div id="cols"></div>
+ <div style="display:flex;gap:6px;margin:6px 0"><button style="flex:1" id="rnd">🎲 RANDOM</button></div>
+ <div style="flex:1"></div>
+ <button class="go">NEXT ▶</button>
+</section>
+
+<!-- 4 venue -->
+<section class="phone"><span class="no">4</span>
+ <div class="stage">STAGE 4-5</div><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+ <h2>WHERE DO YOU TRAIN?</h2><p>Picks your moves. Swap any day on the main screen.</p>
+ <div class="grow" id="vens"></div>
+ <button class="go">NEXT ▶</button>
+</section>
+
+<!-- 5 ready -->
+<section class="phone"><span class="no">5</span>
+ <div class="stage">STAGE 5-5</div><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+ <h2 id="ready">READY PLAYER AAA</h2>
+ <canvas id="readyc" data-k="push" data-b="pick" style="margin:6px 0"></canvas>
+ <div class="sum">
+  <div><span>FIRST UP</span><b>WORKOUT A</b></div>
+  <div><span>WHERE</span><b id="sumv">GYM</b></div>
+  <div><span>SETS</span><b>2 EACH</b></div>
+  <div><span>TIMERS</span><b>SET + REST</b></div>
+ </div>
+ <p>First time through, type the weight you used. Next workout it's waiting for you.</p>
+ <div style="flex:1"></div>
+ <button class="go">PRESS START ▶</button>
+</section>
+</div>
+
+<div class="notes">
+ <div><b>1 · INITIALS.</b> Three letters, set with ▲▼ or by typing. They go on your share cards and a high-score-style board of your own workouts.</div>
+ <div><b>2 · BODY.</b> No "man / woman" words, just the two drawn bodies and a MIX option. Body and colours are separate, so any hair, skin and outfit works on either body.</div>
+ <div><b>3 · LOOK.</b> The same colours as today's creator, fewer rows, and the player moves while you pick. Eyes and day/night stay in Options.</div>
+ <div><b>4-5 · TRAIN + GO.</b> One tap for the venue, then a summary and START. Sets default to 2 and timers to the current ones. "Skip" on screen 1 could jump straight here with a random player.</div>
+</div>
+
+<script>
+const R=s=>s.split(' ');
+const COLS=[{n:'Sky',o:'tank'},{n:'Charcoal',o:'shorts'},{n:'White',o:'shoes'},{n:'Red',r:R('#5a0f1a #a82430 #e0402f #ff7a4a #ffa878')},
+ {n:'Hot pink',r:R('#5a0f3a #b0286e #ff4fa3 #ff9acb #ffd6ea')},{n:'Teal',r:R('#0b3a4a #14868c #27d0c6 #8ff0e6 #d8fff8')},
+ {n:'Sunshine',r:R('#5a3a08 #c08a10 #ffd23a #ffe98a #fff8d0')},{n:'Purple',r:R('#2a0f5a #5a2aa8 #9a5ae8 #c8a0ff #eedcff')},{n:'Black',r:R('#0a0a12 #1e1e2c #34344a #565670 #8a8aa8')}];
+const OPT={skin:[{n:'Fair',r:R('#5e2a22 #b86a54 #e8a888 #f8cdb0 #fff0e0')},{n:'Light',o:'skin'},{n:'Tan',r:R('#4a2414 #8a4a28 #c07a44 #dca064 #f0c48c')},
+  {n:'Brown',r:R('#3a1a10 #6e3a22 #9a5a34 #bc7c4c #d8a070')},{n:'Deep',r:R('#24100a #4a2416 #6e3a22 #8e5634 #b07850')},{n:'Darkest',r:R('#180a06 #341a10 #4e2818 #6a3c26 #8a5a40')}],
+ hair:[{n:'Black',r:R('#120c0c #2a1a1a #4a2c28 #6a4034 #8a5444'),dot:'#5a3a30',brow:'#241410'},{n:'Brown',o:'stub'},
+  {n:'Blond',r:R('#7a5a28 #a07a3a #c89a50 #dcb468 #ecca84'),dot:'#b08a4a',brow:'#a8741f'},{n:'Ginger',r:R('#5a200e #8a3a18 #b85a26 #d47a38 #e89a50'),dot:'#a04a20',brow:'#8a3a18'},
+  {n:'Grey',r:R('#3a3a40 #5a5a64 #7a7a86 #9a9aa6 #babac4'),dot:'#7a7a80',brow:'#5a5a64'}],
+ tank:COLS,shorts:COLS,shoes:COLS};
+const st={skin:1,hair:1,tank:0,shorts:1,shoes:2,body:'m',tag:['A','A','A'],venue:0};
+let M,mixFlip=0;const sheets={};
+const rgba=c=>{const n=parseInt(c.slice(1),16);return((255<<24)|((n&255)<<16)|(n&0xff00)|(n>>16))>>>0};
+const ramp=(o,B)=>o.o?B[o.o]:o.r;
+function lut(){const B=M.base.day,P=JSON.parse(JSON.stringify(B));['skin','tank','shorts','shoes'].forEach(k=>P[k]=ramp(OPT[k][st[k]],B));
+ const h=OPT.hair[st.hair];P.stub=ramp(h,B);if(!h.o){P.dot=h.dot;P.brow=h.brow}
+ const L=new Uint32Array(256);let c=1;M.ramps.forEach(s=>P[s].forEach(v=>L[c++]=rgba(v)));M.single.forEach(s=>L[c++]=rgba(P[s]));M.bg.forEach(s=>L[c++]=rgba(P.bg[s]));L[0]=rgba(P.bg.top);return L}
+function sheet(key){return sheets[key]||(sheets[key]=new Promise(ok=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
+ const d=x.getImageData(0,0,c.width,c.height).data,o=new Uint8Array(c.width*c.height);for(let i=0;i<o.length;i++)o[i]=Math.round(d[i*4]/M.step);ok({a:M.anims[key],codes:o})};im.src='../img/'+key+'_sheet.png'}))}
+function bodyFor(c){const b=c.dataset.b;return b=='mix'?(mixFlip?'f':'m'):b=='pick'?(st.body=='mix'?(mixFlip?'f':'m'):st.body):b}
+async function play(c){let i=0;const x=c.getContext('2d');
+ const tick=async()=>{const key=c.dataset.k+'_'+bodyFor(c),sh=await sheet(key),a=sh.a;if(c.width!=a.w){c.width=a.w;c.height=a.h}
+  const n=i%a.n,L=lut(),im=new ImageData(a.w,a.h),u=new Uint32Array(im.data.buffer),px=a.w*a.h;for(let p=0;p<px;p++)u[p]=L[sh.codes[n*px+p]];x.putImageData(im,0,0);i++;setTimeout(tick,a.dur[n])};tick()}
+// screen 1: initials
+const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function ini(){const w=document.getElementById('ini');w.replaceChildren(...st.tag.map((ch,i)=>{const s=document.createElement('div');s.className='slot';
+ const up=document.createElement('button');up.textContent='▲';up.onclick=()=>{st.tag[i]=AZ[(AZ.indexOf(ch)+1)%26];ini()};
+ const b=document.createElement('b');b.textContent=ch;if(i==0)b.className='cur';
+ const dn=document.createElement('button');dn.textContent='▼';dn.onclick=()=>{st.tag[i]=AZ[(AZ.indexOf(ch)+25)%26];ini()};s.append(up,b,dn);return s}));
+ const t=st.tag.join('');document.getElementById('hs1').textContent=t;document.getElementById('ready').textContent='READY PLAYER '+t}
+// screen 2: body
+document.querySelectorAll('.bc').forEach(b=>b.onclick=()=>{st.body=b.dataset.b;document.querySelectorAll('.bc').forEach(o=>o.classList.toggle('on',o==b))});
+// screen 3: colours
+function cols(){const w=document.getElementById('cols'),B=M.base.day;
+ w.replaceChildren(...[['SKIN','skin'],['HAIR','hair'],['TOP','tank'],['SHORTS','shorts'],['SHOES','shoes']].map(([l,k])=>{const r=document.createElement('div');r.className='rowc';
+  const s=document.createElement('span');s.className='l';s.textContent=l;r.append(s);
+  OPT[k].forEach((o,i)=>{const b=document.createElement('button');b.className='sw'+(st[k]==i?' on':'');b.title=o.n;b.style.background=ramp(o,B)[2];b.onclick=()=>{st[k]=i;cols()};r.append(b)});return r}))}
+document.getElementById('rnd').onclick=()=>{['skin','hair','tank','shorts','shoes'].forEach(k=>st[k]=Math.floor(Math.random()*OPT[k].length));cols()};
+// screen 4: venue
+const V=[['🏋️','GYM','Machines, cables and dumbbells','push'],['🏠','HOME','Dumbbells and a kettlebell','kick'],['🤸','BODY','No equipment at all','cpush']];
+function vens(){document.getElementById('vens').replaceChildren(...V.map((v,i)=>{const b=document.createElement('button');b.className='ven'+(st.venue==i?' on':'');
+ b.innerHTML='<span class="e">'+v[0]+'</span><span>'+v[1]+'<small>'+v[2]+'</small></span>';b.onclick=()=>{st.venue=i;vens();document.getElementById('sumv').textContent=v[1];document.getElementById('readyc').dataset.k=v[3]};return b}))}
+fetch('../img/sprites.json').then(r=>r.json()).then(m=>{M=m;ini();cols();vens();document.querySelector('.bc').classList.add('on');document.querySelectorAll('canvas[data-k]').forEach(play);setInterval(()=>mixFlip^=1,2600)});
+</script>
+</body></html>
