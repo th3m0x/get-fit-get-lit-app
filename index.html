@@ -103,6 +103,11 @@ braise:{n:"Resistance band lateral raise",g:"Side shoulders",w:"band",art:"raise
 bcbridge:{n:"Resistance band glute bridge",g:"Glutes & hamstrings",w:"band",art:"cbridge",i:[],d:false,s:["On your back, knees bent, feet flat, a small loop band around your thighs just above your knees.","Push your knees out against the band as you push through your heels and lift your hips, squeezing for 2 seconds.","Lower slowly."],t:"Keep gentle outward pressure on the band the whole time."},
 bcpush:{n:"Resistance band push-up",g:"Chest & shoulders",w:"band",art:"cpush",i:[],d:false,s:["Loop the band across your upper back, an end gripped under each hand on the floor.","Lower your chest toward the floor, elbows angled back.","Push the floor away against the band."],t:"Easier: hands on the box, or knees down."}});
 Object.assign(SIDE,{bband:'arm',bkick:'arm'});
+// a few exercises only ever carry a muscle group by where they sit in D.W (see D.S); give them the real tag too,
+// so swapping exercises can group the full list properly
+Object.values(D.W).forEach(day=>day.forEach(list=>list.forEach((k,i)=>{if(D.P[k]&&!D.P[k].g&&D.S[i])D.P[k].g=D.S[i]})));
+// no incline bench at home: lean on the back of a sturdy chair, or just hinge forward at the hips
+['irow','rfly','birow'].forEach(k=>{if(D.P[k])D.P[k].t+=' No incline bench? Lean your chest on the back of a sturdy chair, or just hinge forward at the hips instead.'});
 let s={w:'A',p:0,open:-1,done:{},kg:{},start:0,end:0,label:'rest',sets:2,pauseAt:0,rec:0,ok:{},sd:{}};
 s.sd=s.sd||{};
 function markSide(id,n,sd,v){const A=s.sd[id]=s.sd[id]||[];const a=A[n]=A[n]||[false,false];a[sd]=v;const d=s.done[id]=s.done[id]||[];d[n]=!!(a[0]&&a[1]);save();return a}
@@ -110,7 +115,12 @@ const FRESH=localStorage.getItem('wk')==null&&localStorage.getItem('char')==null
 try{Object.assign(s,JSON.parse(localStorage.getItem('wk')||'{}'))}catch(e){}
 if(!(s.p>=0&&s.p<=2))s.p=0;
 s.open=-1; // every exercise card starts closed
+s.swap=s.swap||{}; // id (w+p+i) -> exercise key the player chose instead, when they can't do or don't have the usual one
 const save=()=>{try{localStorage.setItem('wk',JSON.stringify(s))}catch(e){}};
+// the exercises actually in play for a day: the plan, with any mid-session swaps applied
+function dayKeys(w,p){return D.W[w][p].map((k,i)=>s.swap[w+p+i]||k)}
+// every exercise, grouped by muscle group, for the swap picker
+function swapGroups(){const by={};Object.entries(D.P).forEach(([k,x])=>{(by[x.g||'Other']=by[x.g||'Other']||[]).push([k,x.n])});return by}
 const $=i=>document.getElementById(i);
 function el(t,p={},...c){const e=Object.assign(document.createElement(t),p);e.append(...c);return e}
 let big=false;
@@ -118,13 +128,14 @@ function draw(){
  $('tabs').replaceChildren(...'ABCD'.split('').map(x=>el('button',{className:s.w==x?'on':'',onclick:()=>{s.w=x;s.open=-1;save();draw()}},'Workout '+x)));
  $('place').replaceChildren(...['🏋️ Gym','🏠 Home','🤸 Body'].map((x,i)=>el('button',{className:s.p==i?'on':'',onclick:()=>{s.p=i;s.open=-1;save();draw()}},x)));$('calnote').hidden=s.p!=2;$('opts').replaceChildren(el('button',{onclick:()=>{s.sets=s.sets==2?3:2;save();draw()}},'Sets: '+s.sets+' ⇄'),el('button',{className:s.rec?'on':'',onclick:()=>{s.rec=s.rec?0:1;if(s.rec){s.end=0;s.cur=null;$('rest').textContent='–';if(s.start&&!s.pauseAt)s.pauseAt=Date.now()}else if(s.pauseAt)resume();save();draw();tick()}},'🧭 Recce: '+(s.rec?'ON':'off')));
  $('codes').style.display=s.p==0?'block':'none';
- $('list').replaceChildren(...D.W[s.w][s.p].map((k,i)=>{
-  const x=D.P[k],id=s.w+s.p+i,d=s.done[id]||[],full=d.filter((v,n)=>v&&n<s.sets).length>=s.sets;
-  const c=el('div',{className:'card'+(full?' done':'')},el('button',{className:'head',onclick:()=>{s.open=s.open==i?-1:i;save();draw();document.querySelectorAll('.card')[i].scrollIntoView({block:'start'})}},el('span',{className:'n'},full?'✓':String(i+1)),el('span',{},x.n,el('small',{},(x.g||D.S[i])+(s.ok[id]?' · checked':'')+(s.kg[k]?' · last: '+s.kg[k]+(x.w!='band'?' '+x.w:''):'')))));
+ $('list').replaceChildren(...dayKeys(s.w,s.p).map((k,i)=>{
+  const x=D.P[k],id=s.w+s.p+i,d=s.done[id]||[],full=d.filter((v,n)=>v&&n<s.sets).length>=s.sets,orig=D.W[s.w][s.p][i];
+  const c=el('div',{className:'card'+(full?' done':'')},el('button',{className:'head',onclick:()=>{s.open=s.open==i?-1:i;save();draw();document.querySelectorAll('.card')[i].scrollIntoView({block:'start'})}},el('span',{className:'n'},full?'✓':String(i+1)),el('span',{},x.n,el('small',{},(x.g||D.S[i])+(k!=orig?' · swapped':'')+(s.ok[id]?' · checked':'')+(s.kg[k]?' · last: '+s.kg[k]+(x.w!='band'?' '+x.w:''):'')))));
   if(s.open==i){
    const b=el('div',{className:'body'});
    b.append(el('div',{className:'pics'+(big?' big':''),onclick:()=>{big=!big;draw()}},...x.i.map((u,n)=>el('figure',{},el('img',{src:u,alt:x.n+(n?' finish':' start')}),el('figcaption',{},n?'2. Move':'1. Start')))),el('figcaption',{},'Tap a picture to change its size'),el('ol',{},...x.s.map(t=>el('li',{},t))));
    if(x.t)b.append(el('p',{className:'tip'},x.t));
+   b.append(el('label',{},(k!=orig?'🔁 Swapped in for '+D.P[orig].n+'. ':'')+"Can't do this one, or don't have the kit? Swap it in for today:",el('select',{onchange:e=>{const v=e.target.value;if(v==orig)delete s.swap[id];else s.swap[id]=v;delete s.done[id];delete s.sd[id];delete s.ok[id];save();draw()}},...Object.entries(swapGroups()).map(([g,list])=>el('optgroup',{label:g},...list.map(([ek,en])=>el('option',{value:ek,selected:ek==k},en)))))));
    if(SIDE[k])b.append(el('div',{className:'sidebox'}));else if(x.w)b.append(el('label',{},(x.opt?'Extra weight (kg), optional':x.w=='kg'?'Weight (kg)':x.w=='band'?'Resistance band':'Spring setting')+' – saved',el('input',{value:s.kg[k]||'',placeholder:x.opt?'blank = body weight':x.w=='band'?'e.g. Orange band':'',inputMode:'text',oninput:e=>{s.kg[k]=e.target.value;save()}})));
    if(s.rec){b.append(el('p',{className:'tip'},'Recce mode: no timers. Find the kit, set it up, try the move, then tick it off.'),el('button',{className:s.ok[id]?'on':'',style:'width:100%',onclick:()=>{s.ok[id]=!s.ok[id];save();draw()}},(s.ok[id]?'✓ ':'')+'I know it and have the kit'))}
    else{b.append(el('button',{className:'on',style:'width:100%',onclick:()=>{const n=Array.from({length:s.sets},(_,n)=>n).find(n=>!d[n]);if(n===undefined)return;let c={id,n,side:-1};if(SIDE[k]){const A=s.sd[id]||[],ns=Array.from({length:s.sets},(_,q)=>q);let z,m;for(const q of ns){const a=A[q]||[];if(!a[0]){m=q;z=0;break}if(!a[1]){m=q;z=1;break}}c={id,n:m,side:z}}s.cur=c;if(!s.start)s.start=Date.now();timer(5,'get ready')}},'▶ Start 60-second set'));
@@ -309,7 +320,7 @@ function win(){const w=document.createElement('div');w.id='win';w.setAttribute('
 function decorate(){const cards=[...document.querySelectorAll('.card')];
  cards.forEach(c=>{const h=c.querySelector('.head');h.append(icon(h.querySelector('small').textContent.split(' · ')[0]))});
  const k=s.w+s.p,all=cards.length&&cards.every(c=>c.classList.contains('done'));
- cards.forEach((c,n)=>{const b=c.querySelector('.body'),key=D.W[s.w][s.p][n];if(b&&D.P[key]&&(b.querySelector('.pics+figcaption')?.remove(),b.querySelector('.pics')?.remove(),true))b.prepend(s.p==2&&SKETCH.D[key]&&!SPRITE.has(key)?skBox(key):Object.assign(SPRITE.el(D.P[key].art||key,'Pixel animation: '+D.P[key].n),{style:'width:100%;aspect-ratio:4/3;object-fit:contain;display:block;margin-bottom:8px;image-rendering:pixelated;border:2px solid #ff4fa3;box-sizing:border-box'}))});
+ cards.forEach((c,n)=>{const b=c.querySelector('.body'),key=dayKeys(s.w,s.p)[n];if(b&&D.P[key]&&(b.querySelector('.pics+figcaption')?.remove(),b.querySelector('.pics')?.remove(),true))b.prepend(s.p==2&&SKETCH.D[key]&&!SPRITE.has(key)?skBox(key):Object.assign(SPRITE.el(D.P[key].art||key,'Pixel animation: '+D.P[key].n),{style:'width:100%;aspect-ratio:4/3;object-fit:contain;display:block;margin-bottom:8px;image-rendering:pixelated;border:2px solid #ff4fa3;box-sizing:border-box'}))});
  cards.forEach(fitAnim);
  if(s.open<0)window._lo=-1;else if(s.open!==window._lo){window._lo=s.open;const oc=cards[s.open];if(oc)requestAnimationFrame(()=>oc.scrollIntoView({block:'start'}))}
  if(all&&s.won!=k){s.won=k;save();win()}else if(!all&&s.won==k){s.won=null;save()}}
@@ -855,9 +866,9 @@ function herHead(cx,cy,f,p){
 }
 // front-facing person. p: {l,r: hand offsets from each shoulder, le/re elbows, face:-1,0,1, mouth, lift, shades, step, swing, blink}
 let pLay=null,pLay2=null;
-// 'me' is the player: their own pixel character, once live.js and the sprite data are in. Anything else, and
-// until then, the figure drawn here in code.
-function person(who,x,p){const r=who=='me'?PL.draw(x,p):null;return r||drawn(who,x,p)}
+// 'me' is always the figure drawn here in code: it knows every pose (flex, guitar, disco...), while the
+// player's own live.js pixel character only has a static standing pose, which looked wrong mid-scene.
+function person(who,x,p){return drawn(who,x,p)}
 function drawn(who,x,p){
  const base0=GY-(p.lift||0);
  g.fillStyle='rgba(0,0,0,.3)';g.fillRect(Math.round(x-9),GY-1,18,2);
@@ -1180,7 +1191,7 @@ const strip=e=>{const c={...e};delete c.t;return JSON.stringify(c)};
 const pick=(ticks,r)=>ticks.map((v,n)=>v?(r[n]===undefined||r[n]===''||r[n]===null?null:+r[n]):undefined).filter(v=>v!==undefined);
 // write today's ticked sets into the history
 function sync(){
- const keys=D.W[s.w][s.p],log=getLog(),ch=new Set();
+ const keys=dayKeys(s.w,s.p),log=getLog(),ch=new Set();
  keys.forEach((k,i)=>{const id=s.w+s.p+i;let e=null;
   if(SIDE[k]){const A=(s.sd[id]||[]).slice(0,s.sets),L=Array.from({length:s.sets},(_,n)=>!!(A[n]&&A[n][0])),R=Array.from({length:s.sets},(_,n)=>!!(A[n]&&A[n][1]));
    if(L.some(Boolean)||R.some(Boolean))e={kg:s.kg[k]||'',kgR:s.kg[k+'~R']||s.kg[k]||'',reps:pick(L,s.reps[id+'L']||[]),repsR:pick(R,s.reps[id+'R']||[]),side:SIDE[k]}}
@@ -1204,7 +1215,7 @@ const wsave=()=>{s.kgT=Date.now();save();sync();cloudQ('kg')};
 function enhance(){
  if(freshDay()){draw();return}
  sync();
- const cards=[...document.querySelectorAll('.card')],keys=D.W[s.w][s.p];
+ const cards=[...document.querySelectorAll('.card')],keys=dayKeys(s.w,s.p);
  cards.forEach((c,i)=>{const k=keys[i];if(!k)return;const sm=c.querySelector('.head small');if(sm&&!sm.dataset.r){sm.dataset.r=1}});
  // next-workout bar and tab highlight
  const ni=nextInfo();let bar=document.getElementById('nextbar');
@@ -1367,7 +1378,7 @@ function sets(){const cards=[...document.querySelectorAll('.card')];if(s.open<0|
  b.querySelectorAll('.row').forEach(r=>{if(r.querySelector('.set'))r.remove()});
  b.querySelectorAll('.sgrid').forEach(g=>g.remove());
  const st=[...b.querySelectorAll(':scope > button.on')].find(x=>/Start 60-second set/.test(x.textContent));if(!st||b.querySelector('.prog'))return;
- const k=D.W[s.w][s.p][s.open],id=s.w+s.p+s.open,N=s.sets;let txt;
+ const k=dayKeys(s.w,s.p)[s.open],id=s.w+s.p+s.open,N=s.sets;let txt;
  if(SIDE[k]){const A=s.sd[id]||[],L=[...Array(N).keys()].filter(n=>(A[n]||[])[0]).length,R=[...Array(N).keys()].filter(n=>(A[n]||[])[1]).length;
   txt=L+R>=2*N?'✓ All sets done':'Sets done: left '+L+' of '+N+' · right '+R+' of '+N}
  else{const d=s.done[id]||[],c=[...Array(N).keys()].filter(n=>d[n]).length;txt=c>=N?'✓ All sets done':'Sets done: '+c+' of '+N}
@@ -1425,6 +1436,7 @@ button{font-size:10px;line-height:1.5;padding:8px 6px;min-height:40px}
 label{font-size:9.5px;line-height:1.6;margin-top:4px}
 figcaption{font-size:8px}
 input{font-size:16px;padding:6px 8px;min-height:40px}
+select{font-size:14px;padding:6px 8px;min-height:40px;width:100%;margin-top:4px}
 #nextbar{font-size:9.5px;line-height:1.7;padding:5px 8px;margin:6px 0}
 #calnote{font-size:9px}
 #codetxt{font-size:10px}
