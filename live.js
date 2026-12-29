@@ -31,7 +31,8 @@ const LIVE = (() => {
     const base = Math.atan2(dy, dx);
     const c = (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d);
     const al = Math.acos(Math.max(-1, Math.min(1, c)));
-    return [ax + l1 * Math.cos(base + s * al), ay + l1 * Math.sin(base + s * al)];
+    // 3rd/4th results: the end of the chain as solved (the target pulled back inside reach). Legs draw the foot there.
+    return [ax + l1 * Math.cos(base + s * al), ay + l1 * Math.sin(base + s * al), ax + d * Math.cos(base), ay + d * Math.sin(base)];
   }
   function rig(B, pose) {
     const R = rest(B), T = { R };
@@ -43,8 +44,8 @@ const LIVE = (() => {
     seg('torso', R.hip[0], R.hip[1], hx, hy, ab);
     function leg(name, off, ankle, foot, follow) {
       const [hipx, hipy] = torsoPt([R.hip[0] + off, R.hip[1]]);
-      const ax = ankle[0], ay = ankle[1];
-      const [kx, ky] = ik(hipx, hipy, ax, ay, R.thighL, R.shinL, -1);
+      // the foot is drawn at the SOLVED ankle, never at the requested target: an unreachable target must not detach the foot
+      const [kx, ky, ax, ay] = ik(hipx, hipy, ankle[0], ankle[1], R.thighL, R.shinL, -1);
       seg(name + 'thigh', R.hip[0] + off, R.hip[1], hipx, hipy, turnOf(R.knee[0] - R.hip[0], R.knee[1] - R.hip[1], kx - hipx, ky - hipy));
       seg(name + 'shin', R.knee[0] + off, R.knee[1], kx, ky, turnOf(R.ankle[0] - R.knee[0], R.ankle[1] - R.knee[1], ax - kx, ay - ky));
       let fa = rad(foot ?? 0);
